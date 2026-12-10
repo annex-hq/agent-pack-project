@@ -1,0 +1,9 @@
+{
+  "name": "audit",
+  "version": "0.1.0",
+  "description": "Read a project and report on it: a handover sheet with its content, its git and GitHub state, and what comes next.",
+  "author": {
+    "name": "Julien La Vinh"
+  },
+  "license": "MIT"
+}

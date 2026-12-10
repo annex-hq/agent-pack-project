@@ -1,0 +1,32 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Repository checks
+        run: node scripts/check.mjs
+      - name: Plugin script tests
+        run: |
+          for test in plugins/*/tests/*_test.py; do
+            python3 "$test" || exit 1
+          done
+      - name: Install the Claude Code CLI
+        run: npm install --global @anthropic-ai/claude-code
+      - name: Validate every plugin (strict, directory checks)
+        run: |
+          for dir in plugins/*/; do
+            claude plugin validate --strict --profile directory "./${dir%/}"
+          done

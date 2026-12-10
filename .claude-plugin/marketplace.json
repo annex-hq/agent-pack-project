@@ -1,0 +1,34 @@
+{
+  "name": "agent-pack-project",
+  "description": "Claude Code and Cursor plugins for software projects: delivery, documentation, handoff and status.",
+  "owner": {
+    "name": "Julien La Vinh"
+  },
+  "plugins": [
+    {
+      "name": "feature",
+      "source": "./plugins/feature",
+      "description": "Take a feature from options to a pull request: explore, grill, spec, tickets, ship-github-issue, implement, and project setup for unattended runs."
+    },
+    {
+      "name": "checkpoint",
+      "source": "./plugins/checkpoint",
+      "description": "Save in-progress work to a handoff document and resume it in another session."
+    },
+    {
+      "name": "audit",
+      "source": "./plugins/audit",
+      "description": "Read a project and report on it: a handover sheet with its content, its git and GitHub state, and what comes next."
+    },
+    {
+      "name": "doc",
+      "source": "./plugins/doc",
+      "description": "Scaffold and keep a project's documentation current, sized to the project."
+    },
+    {
+      "name": "readme",
+      "source": "./plugins/readme",
+      "description": "Audit, generate, and maintain a project README against a Standard Readme based structure."
+    }
+  ]
+}

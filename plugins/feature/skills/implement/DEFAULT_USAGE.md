@@ -1,0 +1,1 @@
+- **Ticket implementation.** If the `implement` skill is available, use it only when the user invokes `/feature:implement` to build a feature's tickets, from any source, into a verified git branch with one commit per ticket, without pushing it or updating the tracker.

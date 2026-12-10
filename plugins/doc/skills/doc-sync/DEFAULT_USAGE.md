@@ -1,0 +1,1 @@
+- **Code change.** If the `doc-sync` skill is available, follow it in the same task to bring the project's documentation up to date with what changed. Do not wait for a separate request to update the documentation.

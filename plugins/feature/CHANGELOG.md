@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this plugin are documented here.
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] - 2026-12-10
+
+Initial release.
+
+### Added
+
+- `explore` and `grill` skills: weigh the options of a need and settle its open decisions.
+- `to-spec` and `to-tickets` skills: turn a settled need into a spec and tickets.
+- `plan`, `ship-github-issue` and `implement` skills: plan a feature, build it and open its pull request.
+- `init-ship` skill: prepare a project for unattended runs.
