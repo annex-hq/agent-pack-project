@@ -79,14 +79,16 @@ assembled feature, the defects of its code included. Each review, of the plan or
 feature, is one full pass and at most one on the corrections, and only a defect that would
 make the build wrong blocks. Tests that call a model run once, after the last correction, on
 the session's model, with one more run of the failed cases. It never weakens or skips a test
-to get it to pass. Its worktrees outlast the session. Run again, it resumes the earlier
+to get it to pass. Its result lists every acceptance criterion with its state (`verified`,
+`deviation` or `unmet`) and its evidence. Its worktrees outlast the session. Run again, it resumes the earlier
 work.
 
 On GitHub, `ship-github-issue` adds what surrounds the build. It creates the feature's worktree before it
 reads the code, so the branch and uncommitted work of the checkout it is typed in do not
 matter. It assigns the issues, pushes the feature
 branch after each ticket, keeps one comment saying where to resume, ticks the verified
-acceptance criteria, moves the project status when there is one, comments otherwise only for
+acceptance criteria in one edit before the pull request opens and reports the others with
+their state, moves the project status when there is one, comments otherwise only for
 its plan, its review sheet, a blocker or a deviation, and stops after two CI fixes that
 leave a check red. It treats as specification only what owners, members and collaborators of
 the repository wrote.
