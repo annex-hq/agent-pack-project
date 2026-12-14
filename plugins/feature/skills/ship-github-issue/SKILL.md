@@ -194,7 +194,7 @@ Act on its events:
 | ---------------------------------------- | ------------------------------------------------------------------ |
 | Ticket started                           | Assign `@me`; status "in progress"; post the state comment if none |
 | Ticket merged                            | Push the feature branch; edit the state comment                    |
-| Criterion verified on the feature branch | Tick its checkbox                                                  |
+| Criterion verified on the feature branch | Nothing yet: ticked in one edit by § 7                             |
 | Pull request ready for review (§ 7)      | Status "in review"                                                 |
 | Ticket or feature blocked                | Status "blocked"; comment (§ 8)                                    |
 
@@ -204,10 +204,14 @@ Act on its events:
 - The feature starts when its first ticket starts.
 - "In review" applies to the feature and every ticket the pull request completes.
 - Never set "done" and never close an issue: merging the pull request closes them.
-- To tick a criterion, re-read the body just before editing and change only that box.
 
 ## 7. Deliver
 
+- Before opening the pull request, tick the criteria. Re-read the body of the feature and of
+  each ticket, then tick every `verified` criterion in a single edit per issue, changing only
+  those boxes. Read the body back to confirm. Leave the others unticked and report each with
+  its state and the reason: a `deviation` with its comment (§ 8), an `unmet` with what is
+  missing.
 - Push the feature branch and open one pull request to the base branch: what changes, how
   it was verified, the failures that predate the work, the review findings of the plan and of
   the feature left unfixed or fixed without review, and `Closes #n` for each fully verified

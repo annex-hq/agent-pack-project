@@ -100,11 +100,18 @@ needed, the options, your recommendation and what you expect from the person.
 ## 4. Verify
 
 - On the feature branch, run the project's tests, lint, type check and build.
-- Check every acceptance criterion of the feature and of each ticket against that branch.
+- Check every acceptance criterion of the feature and of each ticket against that branch, and
+  give each a state with its evidence (a command, a test, a file):
+  - `verified`: met as written;
+  - `deviation`: met by a different means than the one written (the specified tool is not
+    installed, say). It is neither counted as verified nor reported as failed: it is listed
+    with a comment saying what was done instead, for the caller to decide;
+  - `unmet`: not met, or not provable.
 - Have a sub-agent that saw none of the implementation answer every item of **gate C** of
   [REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification as filtered in
   § 1, the review sheet when the feature has one, and the feature branch; it changes
-  nothing. Correct and review again only as that file says for agent reviews. A fix that
+  nothing. It returns a verdict (state and evidence) for each acceptance criterion, which you
+  transcribe rather than judge alone. Correct and review again only as that file says for agent reviews. A fix that
   needs a decision is a blocker. Run the gate yourself when the host cannot start a
   sub-agent.
 - Once that review and its corrections are done, run the tests that call a model, once:
@@ -116,7 +123,8 @@ needed, the options, your recommendation and what you expect from the person.
 
 ## 5. Result
 
-Keep it short: the feature branch and its worktree, tickets complete and incomplete,
-verification run and its result, failures that predate the work, review remarks left
+Keep it short: the feature branch and its worktree, tickets complete and incomplete, then
+for each ticket one line per acceptance criterion, none left out: its state (`verified`,
+`deviation` or `unmet`) and its evidence. Then the verification run and its result, failures that predate the work, review remarks left
 unfixed, fixes no review saw, decisions awaited. Report the state read from the repository,
 not the intended one.

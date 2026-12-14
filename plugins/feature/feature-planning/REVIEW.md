@@ -124,3 +124,8 @@ Run after the tickets are published and before any is built.
 8. **The code holds no defect.** Reading the cumulative diff, and running what looks
    doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,
    the result and the expected one. *On fail*: fix it, with a test.
+9. **Every acceptance criterion has a verdict.** For each criterion of the feature and of
+   each ticket, in the written order, one verdict: `verified` (met as written), `deviation`
+   (met by a different means than written: neither verified nor failed, with a comment
+   saying what was done instead) or `unmet`, with its evidence (command, test, file). A
+   criterion left out, or a verdict without evidence, is a `fail`; an `unmet` is a `fail`.
