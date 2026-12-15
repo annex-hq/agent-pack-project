@@ -2,8 +2,7 @@
 name: explore
 description: >-
   Explore options for one precise problem, including at least one option that
-  leaves a current repo choice. Use only when the user invokes /feature:explore or
-  /explore.
+  leaves a current repo choice. Use only when the user explicitly invokes the `explore` skill.
 disable-model-invocation: true
 metadata:
   plugin: feature

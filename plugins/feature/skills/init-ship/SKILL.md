@@ -3,7 +3,7 @@ name: init-ship
 description: >-
   Prepare a project for unattended runs: write agent-setup.json and the two commands it
   names, one preparing a fresh worktree and one checking the environment, and prove them.
-  Use only when the user invokes /feature:init-ship.
+  Use only when the user explicitly invokes the `init-ship` skill.
 disable-model-invocation: true
 metadata:
   plugin: feature

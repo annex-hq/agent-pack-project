@@ -3,7 +3,7 @@ name: plan
 description: >-
   Take a feature from a fuzzy idea to a published spec and published tickets, one confirmed
   step at a time (grill, then to-spec, then to-tickets). Use only when the user invokes
-  /feature:plan.
+  the `plan` skill.
 argument-hint: "[the idea, or the link of an existing feature]"
 disable-model-invocation: true
 metadata:
