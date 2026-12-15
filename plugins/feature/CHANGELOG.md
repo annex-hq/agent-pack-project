@@ -4,6 +4,13 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- The issue handoff contract, shared with the plugin that prepares a project, linked from
+  `ship-github-issue` and `ARCHITECTURE.md`.
+
 ## [0.1.0] - 2026-12-10
 
 Initial release.
