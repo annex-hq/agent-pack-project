@@ -10,10 +10,10 @@ The "Definition of done" column gives the acceptance criteria of the issue. Each
 
 | Id | Ticket | Condition | Depends on | Definition of done |
 |---|---|---|---|---|
-| T1 | Code organisation: project structure and split of responsibilities (e.g. monorepo, apps and packages) | always | | Structure described in `docs/`, an empty build passes |
+| T1 | Code organisation: project structure and split of responsibilities (e.g. monorepo, apps and packages) | always | | Structure described in the project's documentation, an empty build passes |
 | T2 | Code quality: strict typing if the language allows it, lint, format, git hooks, commit and branch conventions | always | T1 | The verification commands exist and pass |
 | T3 | Agent tooling: project instructions for coding agents and the extensions the harness supports | always | T1 | The run, check and build commands are documented for the agent |
-| T4 | Documentation base: structure of `docs/` and index, updated by each ticket | always | T1 | Index present, update rule written |
+| T4 | Documentation base: where the project's documentation lives, its structure and index, updated by each ticket | always | T1 | Index present, update rule written |
 | T5 | Configuration: configuration handling across environments, validated at startup (e.g. environment variables) | always | T1 | A start with invalid configuration fails clearly |
 | T6 | Persistence: data access and migration mechanism, with no business data structure (e.g. an ORM) | persisted data | T5 | An empty migration applies and rolls back |
 | T7 | Test strategy: chosen levels (unit, integration with data, end to end, accessibility) | always | T2, T6 if data | Each chosen level has a passing test |
@@ -27,7 +27,7 @@ The "Definition of done" column gives the acceptance criteria of the issue. Each
 | T9 | Observability: structured logs, error handling, error tracking and alerts | always | T24 | An error triggered in a local or preview run is visible in the logs and reaches the error tracking |
 | T17a | Exposure security: security headers and rate limiting, before anything is exposed to the outside | interface, API or agent entry point | T24 | Headers are verified on a build served locally, the limit is tested |
 | T23 | Design system: tokens and base components according to `design/` | interface | T24 | The base components exist and follow the guide |
-| T10 | Interface structure: layout, navigation, search-engine basics, accessibility, performance | interface | T23 | The T8 thresholds pass on the base pages. The project's standards for SEO, accessibility and performance are written in `docs/`, so that the need analysis of features finds them |
+| T10 | Interface structure: layout, navigation, search-engine basics, accessibility, performance | interface | T23 | The T8 thresholds pass on the base pages. The project's standards for SEO, accessibility and performance are written in the project's documentation, so that the need analysis of features finds them |
 | T11 | Business layer: a single layer of business logic called by every entry point. Each operation receives the identity and rights of the caller. No code split is imposed | users, or several entry points to the business logic | T6 if data, T9 | The rule is documented and tested on one operation |
 | T12 | Server-side authentication: users, roles, sessions, initial administrator account | users | T11 | The login journey works end to end in an automated test |
 | T17b | Audit log of sensitive actions | users | T12 | A sensitive action appears in the log |

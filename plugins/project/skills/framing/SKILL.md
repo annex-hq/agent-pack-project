@@ -26,7 +26,7 @@ If the path is not given, ask for it once, then reuse it. Create missing folders
 ## Inputs
 
 - New project: an idea, however vague.
-- Evolution: the existing code and its `docs/`, read before the first question. The previous delivered brief is in `archive/`: read it, never edit it.
+- Evolution: the existing code and its documentation, read before the first question. The previous delivered brief is in `archive/`: read it, never edit it.
 
 ## Process
 

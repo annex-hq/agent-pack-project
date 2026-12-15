@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- `framing`, `decisions` and the foundation catalogue no longer require a `docs/` directory: they refer to the project's documentation wherever it lives.
+
 ## [0.1.0] - 2026-12-15
 
 Initial release.
