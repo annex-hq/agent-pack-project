@@ -100,6 +100,7 @@ claude plugin install checkpoint@agent-pack-project
 claude plugin install audit@agent-pack-project
 claude plugin install doc@agent-pack-project
 claude plugin install readme@agent-pack-project
+claude plugin install project@agent-pack-project
 ```
 
 A marketplace registered as `./` reads files from the clone. After editing a `SKILL.md`,
