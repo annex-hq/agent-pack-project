@@ -123,20 +123,20 @@ continue with every other step that does not depend on it.
    python3 ../../scripts/docs_index.py --project . --check
    ```
 
-### The README, when a `readme-sync` skill is available
+### The README, when a skill dedicated to the README is available
 
-Hand it the creation and fixing of `README.md`: follow `readme-sync` for that file
+Hand it the creation and fixing of `README.md`: follow that skill for that file
 instead of creating, merging into or fixing it as points 3 and 5 say. The hand-over keeps
 this run's trigger:
 
-- **Asked** (the user asked for the documentation): `readme-sync` runs as asked, and
+- **Asked** (the user asked for the documentation): the README skill runs as asked, and
   generates a missing README.
-- **On your own** (you started this run after a code change): `readme-sync` runs on its
+- **On your own** (you started this run after a code change): the README skill runs on its
   own, and a missing README is only reported, not created.
 
 The README stays one of the owed documents and appears in the final report, with what
-`readme-sync` reports. This skill's checker still checks its links and placeholders.
-Without `readme-sync`, nothing in this section applies.
+the README skill reports. This skill's checker still checks its links and placeholders.
+Without a README skill, nothing in this section applies.
 
 ## What this covers, and what it does not
 
