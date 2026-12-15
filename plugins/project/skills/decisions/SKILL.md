@@ -12,7 +12,7 @@ Makes sure no ticket forces an agent to pick a technology by default. A decision
 
 - The active brief (`<project-directory>/briefs/<slug>.md`). If it is missing, stop and point to the skill `framing`.
 - The level of the "decisions" stage set in the brief. `skipped`: say so and stop. `light`: handle only the costly or irreversible decisions.
-- For an evolution: the existing code and its `docs/`. A decision already made is not reopened without a written reason.
+- For an evolution: the existing code and its documentation. A decision already made is not reopened without a written reason.
 
 ## Topics to cover
 

@@ -79,7 +79,7 @@ to REVIEW.md, phrased as a question with its evidence.
 ## Nothing is written to the repository or to disk
 
 The planning skills prepare work; they never do it. They create no file anywhere — not in the
-repository, not under `docs/`, not in `.git/`, not as a scratch copy. Working state lives
+repository, not in the documentation, not in `.git/`, not as a scratch copy. Working state lives
 in the conversation; durable state lives in the board and the tracker.
 
 Consequences:
@@ -94,7 +94,7 @@ Consequences:
 Before asking or drafting, read what the project already settled — read-only:
 
 - `README.md`, `AGENTS.md` or the project's instruction file — stack, commands, conventions.
-- Whatever documentation exists (`docs/`, architecture notes, decision records, glossary).
+- Whatever documentation exists (architecture notes, decision records, glossary).
 - The code of the area the need touches.
 
 Never block on a missing document and never create one. Treat a document marked stale as a

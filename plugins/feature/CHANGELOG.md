@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- The planning conventions no longer name a `docs/` directory: the project's documentation lives wherever the project keeps it.
+
 ### Added
 
 - The issue handoff contract, shared with the plugin that prepares a project, linked from
