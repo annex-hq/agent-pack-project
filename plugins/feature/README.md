@@ -102,7 +102,7 @@ While it runs, `ship-github-issue` writes telemetry markers, short `[telemetry â
 replies when a step starts and when the run ends, and one at the top of each brief and
 follow-up sent to a sub-agent. A telemetry service can read them to measure the run.
 
-Shared rules and review gates are in [feature-planning/](feature-planning/):
+Shared rules and reviews are in [feature-planning/](feature-planning/):
 [CONVENTIONS.md](feature-planning/CONVENTIONS.md), [REVIEW.md](feature-planning/REVIEW.md), [slicing.md](feature-planning/slicing.md). How the
 skills are layered, and what a change must respect, is in
 [ARCHITECTURE.md](ARCHITECTURE.md).

@@ -67,11 +67,11 @@ There is **no configuration file** and nothing is remembered between sessions.
 - Features and tickets in different systems are linked by reference (the feature's URL),
   not by a native parent link.
 
-## Review gates
+## Reviews
 
-Quality is checked at three gates (plan, ticket, feature), defined once in
+Quality is checked by three reviews (plan, ticket, feature), defined once in
 [REVIEW.md](REVIEW.md) as yes/no checklists that a person or an agent runs unchanged. The
-plugin runs gate A itself, in `to-tickets`, and prepares what gates B and C need: tickets
+plugin runs the plan review itself, in `to-tickets`, and prepares what the ticket and feature reviews need: tickets
 whose criteria are checkable by a test that can fail, each test case named, and a review
 sheet (rule/scenario → ticket → check) posted on the feature. When you add a check, add it
 to REVIEW.md, phrased as a question with its evidence.

@@ -1,4 +1,4 @@
-# Review gates
+# Reviews
 
 Three checkpoints between an idea and merged code. Each is a **checklist written for a
 reviewer, not for a specific one**: a person or an agent runs the same list unchanged. So
@@ -6,40 +6,40 @@ every item is a yes/no question, names the **evidence** that answers it, and say
 "no" triggers. Nothing here asks the reviewer to "use
 judgement" without saying on what.
 
-The plugin runs gate A (it plans). `implement` has gate C run by a fresh agent on the
+The plugin runs the plan review (it plans). `implement` has the feature review run by a fresh agent on the
 finished feature branch, and reviews each ticket against its criteria. The plugin prepares
-the inputs of gates B and C so the reviewer has everything at hand: criteria that can fail in
+the inputs of the ticket and feature reviews so the reviewer has everything at hand: criteria that can fail in
 the tickets, and a review sheet on the feature.
 
-| Gate           | When                                                | Reviewer sees                                           | Run by                                                    |
+| Review         | When                                                | Reviewer sees                                           | Run by                                                    |
 | -------------- | --------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| **A. Plan**    | Before the tickets are built                        | Spec, tickets as published, review sheet                | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
-| **B. Ticket**  | Each ticket's pull request, into the feature branch | The ticket body, the diff, the check results            | whoever reviews the ticket                                |
-| **C. Feature** | The finished feature, before it merges              | The feature body, the review sheet, the cumulative diff | whoever reviews the feature, or `implement`               |
+| **Plan**        | Before the tickets are built                        | Spec, tickets as published, review sheet                | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
+| **Ticket**      | Each ticket's pull request, into the feature branch | The ticket body, the diff, the check results            | whoever reviews the ticket                                |
+| **Feature**     | The finished feature, before it merges              | The feature body, the review sheet, the cumulative diff | whoever reviews the feature, or `implement`               |
 
 ## How to report
 
-Whoever runs a gate answers **every item** with `pass`, `fail` or `n/a`, and for each
-`fail` or `n/a` one line of evidence. A single `fail` blocks the gate, except in an agent
+Whoever runs a review answers **every item** with `pass`, `fail` or `n/a`, and for each
+`fail` or `n/a` one line of evidence. A single `fail` blocks the review, except in an agent
 review (below). Do not summarise ("looks fine"): the point of the list is that nothing is
 skipped. A reviewer that is an agent returns the same table.
 
 ## Agent reviews
 
-When `ship-github-issue` or `implement` has an agent run gate A or gate C:
+When `ship-github-issue` or `implement` has an agent run the plan review or the feature review:
 
 - A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
   ticket carries, a test no correct code can pass, a command that cannot run, or wrong
   behaviour. Any other `fail` is a **remark**: the reviewer marks it so, and it is reported
   and left unfixed.
-- A gate gets one full review. When that finds blocking fails, fix them and have a new
+- A review is run in full once. When that finds blocking fails, fix them and have a new
   reviewer check those corrections and what they changed, nothing else.
 - A blocking fail left after this second review is fixed without another one, covered by a
   test when it is code, and stated in the run's result and its pull request. Stop only when
   the fix needs a person's decision.
 - What an item asks as *Evidence* is written for a `fail` or an `n/a`, not for a `pass`.
 
-## Gate A — Plan (before the build)
+## Plan review (before the build)
 
 Run after the tickets are published and before any is built.
 
@@ -86,7 +86,7 @@ Run after the tickets are published and before any is built.
     the branch work starts from, or is created by a ticket it is blocked by. *Evidence*: per
     name, where it is (branch, or ticket number). *On fail*: merge the prerequisite first.
 
-## Gate B — Ticket (each pull request)
+## Ticket review (each pull request)
 
 1. **Every "Done when" box is met.** Each line is matched to the diff or a test that
    proves it. *Evidence*: line → test or file. *On fail*: send back with the unmet line.
@@ -105,7 +105,7 @@ Run after the tickets are published and before any is built.
 8. **No guess was made.** Where the ticket was unclear or contradicted the code, the work
    stopped and said so instead of picking an interpretation. A silent choice is a `fail`.
 
-## Gate C — Feature (final pull request)
+## Feature review (final pull request)
 
 1. **Traceability.** Every row of the review sheet's matrix points at a merged ticket and a
    test that now exists in the cumulative diff. A rule or scenario with no test is a `fail`.

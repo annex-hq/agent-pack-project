@@ -48,9 +48,9 @@ build order appear as a block rather than a priority? Should any ticket be merge
 Run **Validate the tickets** and build **The review sheet**, both in
 [slicing.md](../../feature-planning/slicing.md).
 
-Run **gate A** of [REVIEW.md](../../feature-planning/REVIEW.md) over the drafts, answering every item
+Run the **plan review** of [REVIEW.md](../../feature-planning/REVIEW.md) over the drafts, answering every item
 `pass` / `fail` / `n/a` with its evidence, and show it with the matrix. The user is the
-reviewer of this gate: they confirm or overrule each `fail`. Nothing moves on while an item
+reviewer of this review: they confirm or overrule each `fail`. Nothing moves on while an item
 is `fail`.
 
 ## Step 5 — Publish the tickets
@@ -66,7 +66,7 @@ order, blockers first, so each can reference real numbers:
   comment, not an edit).
 
 - With the user's approval of its exact text, post the **review sheet** (the matrix, with
-  the published ticket numbers, then the checks of gates B and C that the matrix feeds) as
+  the published ticket numbers, then the checks of the ticket and feature reviews that the matrix feeds) as
   **one comment on the feature**. The final reviewer reads it there. It is a comment, not
   an instruction: it changes nothing about the work.
 

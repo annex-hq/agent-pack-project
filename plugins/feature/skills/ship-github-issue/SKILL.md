@@ -138,18 +138,18 @@ Every scenario the feature-test decision keeps is then proved by a test of that 
 last ticket the [feature-test ticket](../../feature-planning/feature-test-ticket.md),
 blocked by every other one.
 
-Then have **a sub-agent that saw none of the drafting** run gate A of
+Then have **a sub-agent that saw none of the drafting** run the plan review of
 [REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its
 effort. Give it the specification, the draft tickets with their blockers and the matrix; it
 reads the repository and changes nothing. Item 11 is judged on the drafts. Correct and
 review again only as that file says for agent reviews: a fix that needs a decision is a
-stop. Run the gate yourself when the host cannot start a sub-agent.
+stop. Run the review yourself when the host cannot start a sub-agent.
 
 Where `to-tickets` waits for the person, this applies instead:
 
 | `to-tickets`                                              | Here                          |
 | --------------------------------------------------------- | ----------------------------- |
-| Review the list with the user and iterate until approved  | The gate A review replaces it |
+| Review the list with the user and iterate until approved  | The plan review replaces it |
 | The user confirms or overrules each `fail`                | The agent review rules decide |
 | Publish only with explicit approval, then ask to validate | Approved by this run; go on   |
 | Hand over by naming the command to type                   | Go on to § 6                  |
@@ -170,7 +170,7 @@ one. Write each in the ticket it affects as "Decided by default".
    (`gh issue create --parent <feature> --blocked-by <n>,<n> --title … --body-file -`).
    Before creating one, check no sub-issue has its title.
 3. Read the sub-issues and their links back, then post the **review sheet** of
-   [slicing.md](../../feature-planning/slicing.md), with the issue numbers and the gate A findings left unfixed or fixed without
+   [slicing.md](../../feature-planning/slicing.md), with the issue numbers and the plan review findings left unfixed or fixed without
    review, ending with `<!-- feature -->`.
 
 ## 6. Build
