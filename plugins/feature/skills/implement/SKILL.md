@@ -3,7 +3,7 @@ name: implement
 description: >-
   Build a feature's tickets in git: one commit per ticket on a feature branch, verified and
   reviewed, without pushing it or writing to any tracker. Use only when the user invokes
-  /feature:implement, or as the build step of a skill that runs it.
+  the `implement` skill, or as the build step of a skill that runs it.
 disable-model-invocation: true
 metadata:
   plugin: feature

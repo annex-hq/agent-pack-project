@@ -23,19 +23,19 @@ decided: if they need a decision nobody made, they stop and ask for it rather th
 inventing one.
 
 `grill`, `to-spec` and `to-tickets` know nothing of any development system. After
-`to-tickets`, in an agent session, tickets on GitHub go to `/feature:ship-github-issue <feature>`, and
-tickets anywhere else to `/feature:implement`, which ends on a verified branch.
+`to-tickets`, in an agent session, tickets on GitHub go to the `ship-github-issue` skill, and
+tickets anywhere else to the `implement` skill, which ends on a verified branch.
 
 Skip a step that buys nothing: a need small enough for one ticket can go from `grill`
 straight to `to-tickets`.
 
 ### Handing over to the next step
 
-The skills run only when the person types their command (`/feature:grill`,
-`/feature:to-spec`, `/feature:to-tickets`): the host refuses a call made by
+The skills run only when the person runs them (`grill`,
+`to-spec`, `to-tickets`): the host refuses a call made by
 the model. So a step never starts the next one. `grill` proposes no next step: what follows
 it depends on the case, and the person chooses. `to-spec` and `to-tickets` end by saying
-which command to type, in this same conversation so that what was agreed stays in context,
+which skill to run, in this same conversation so that what was agreed stays in context,
 and do not ask a question such as "shall we go on?" that they could not honour. If the
 person answers yes anyway, repeat the command to type; do not call the skill, and do not
 carry out its workflow without it.

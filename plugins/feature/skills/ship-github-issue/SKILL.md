@@ -3,7 +3,7 @@ name: ship-github-issue
 description: >-
   Take a GitHub issue to an open pull request without confirmation: draft, review and
   publish its tickets when needed, build them, keep GitHub up to date. Use only when the
-  user invokes /feature:ship-github-issue.
+  user explicitly invokes the `ship-github-issue` skill.
 disable-model-invocation: true
 metadata:
   plugin: feature

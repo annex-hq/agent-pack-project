@@ -8,6 +8,11 @@ Take one feature from its options to a pull request: settle the decisions, then 
 tickets and build them. Install it in the project where the feature is built. It is
 compatible with Claude Code and Cursor.
 
+## Running a skill
+
+On Claude Code a skill runs as `/feature:<skill>`; on Cursor it runs as `/<skill>`. The
+examples below use the Claude Code form.
+
 ## From a ticket to a pull request
 
 1. Type `/feature:grill` and answer until the need is settled.

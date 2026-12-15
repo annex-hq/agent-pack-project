@@ -1,1 +1,1 @@
-- **Idea exploration.** If the `explore` skill is available, use it only when the user invokes `/feature:explore`. It reads the repo, proposes tradeoffs, and does not edit files.
+- **Idea exploration.** If the `explore` skill is available, use it only when the user invokes the `explore` skill. It reads the repo, proposes tradeoffs, and does not edit files.

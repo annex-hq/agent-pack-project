@@ -67,7 +67,7 @@ put the weight on Implementation and Testing decisions.
    explicit approval.
 4. Create the feature with the tool at hand for that board (see Conventions); with none,
    hand the text over for pasting.
-5. Report the feature's link and tell the person to type `/feature:to-tickets` **in
+5. Report the feature's link and tell the person to run the `to-tickets` skill **in
    this same conversation**, so the spec never has to be fetched back (Handing over to the
    next step, in the conventions). You cannot start it yourself.
 
