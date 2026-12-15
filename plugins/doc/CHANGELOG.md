@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- `doc-sync` hands the README to a skill dedicated to it, found by what it does and not by its name.
+
 ## [0.1.2] - 2026-12-16
 
 ### Added
