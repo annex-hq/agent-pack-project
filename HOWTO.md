@@ -53,7 +53,8 @@ either file: the person who enables the plugin fills those in.
 Plugins are installed one by one, from one marketplace or from another, and an installed
 plugin is a copy of its own folder alone: a file outside it is not copied, and a path that
 reaches outside it is rejected. A plugin therefore never depends on another one, and never
-names it: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name.
+names it: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name, no
+name of one of its skills.
 
 When two plugins hand work to each other (one produces what the other consumes), the
 handoff is written once, as a **contract**:
@@ -265,7 +266,7 @@ registered in `marketplace.json` and the README, a CHANGELOG heading for the man
 version, the same version in a skill's telemetry markers, valid relative links in
 Markdown, the one-bullet shape of each `DEFAULT_USAGE.md`, no `gh` command in the `feature` skills
 outside its [tooling layer](plugins/feature/ARCHITECTURE.md), each plugin copy of a contract
-identical to its source, and no plugin naming another. Run it with `node scripts/check.mjs`. The
+identical to its source, and no plugin naming another or one of its hyphenated skills. Run it with `node scripts/check.mjs`. The
 `check` workflow (`.github/workflows/check.yml`) runs it, the plugins' Python tests, then
 `claude plugin validate --strict --profile directory` on every plugin, on each pull request and each push to
 `main`. Add a new mechanical rule to the script, not to a review habit.

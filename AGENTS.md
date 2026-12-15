@@ -47,7 +47,7 @@ restructuring one.
    and let each host use its own mechanism.
 
 8. **Plugins are bridged by contracts, never by name.** A plugin never names another
-   plugin: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name.
+   plugin: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name, no name of one of its skills.
    When two plugins hand work to each other, the handoff is written once, in host-neutral
    words, in `contracts/<name>.md` at the repository root. Each plugin that is a party
    carries a byte-identical copy at `plugins/<plugin>/contracts/<name>.md` (an installed
