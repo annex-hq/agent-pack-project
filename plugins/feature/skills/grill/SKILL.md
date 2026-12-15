@@ -82,7 +82,7 @@ Work the tree **business first**, skipping any level the need already makes obvi
    need touch it? Settle a decision, or an explicit "not concerned", so no review later has
    to guess. Where a project standard applies, state what it requires of this need in
    observable terms, and say where it is checked when the docs say so (the project's CI,
-   a Gate, the feature tests); do not invent a standard the docs do not hold.
+   the feature review, the feature tests); do not invent a standard the docs do not hold.
 
 Keep the language sharp while interviewing:
 

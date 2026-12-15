@@ -85,7 +85,7 @@ what is already merged. So:
 **Name the tests, so they can be checked.** The ticket names its test cases, without
 writing them, so that whoever builds it knows what to prove and the reviewer can match
 criterion to test. Do not promise who writes them or when: a promise the system does not
-keep misleads the reviewer (gate B in [REVIEW.md](REVIEW.md)). In a
+keep misleads the reviewer (ticket review in [REVIEW.md](REVIEW.md)). In a
 **Tests** section, give:
 
 - one line per **case**, named by the behaviour it proves: the nominal path, the edges
