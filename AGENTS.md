@@ -16,7 +16,8 @@ restructuring one.
 1. **Uniform plugin layout.** Every plugin has `.claude-plugin/plugin.json` and
    `.cursor-plugin/plugin.json` with matching `name`, `version`, `description`,
    `author`, and `license`, an icon at `.claude-plugin/icon.png`, a `skills/` directory,
-   and a `README.md`. Don't invent a one-off structure without updating HOWTO.md.
+   and a `README.md`, plus a `contracts/` directory when the plugin is a party to a
+   contract (rule 8). Don't invent a one-off structure without updating HOWTO.md.
 
 2. **Validate before every commit that touches a plugin:**
 
@@ -44,6 +45,14 @@ restructuring one.
    instructions never name anything specific to one host: no tool, path, variable, model or
    command, not even as an example or in parentheses. Describe what to do in neutral words
    and let each host use its own mechanism.
+
+8. **Plugins are bridged by contracts, never by name.** A plugin never names another
+   plugin: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name.
+   When two plugins hand work to each other, the handoff is written once, in host-neutral
+   words, in `contracts/<name>.md` at the repository root. Each plugin that is a party
+   carries a byte-identical copy at `plugins/<plugin>/contracts/<name>.md` (an installed
+   plugin is a copy of its own folder alone) and its skills link to that copy.
+   `scripts/check.mjs` fails on a copy that differs and on a plugin that names another.
 
 ## Adding a skill
 
@@ -87,3 +96,4 @@ Bad (too vague once pasted into a consumer AGENTS.md):
 - [ ] `.claude-plugin/marketplace.json` and root README reflect any add/rename/remove
 - [ ] HOWTO.md updated if the change alters repo structure or conventions
 - [ ] Any new `DEFAULT_USAGE.md` is explicit enough for a global consumer AGENTS.md
+- [ ] A change to a contract updates `contracts/<name>.md` and every copy in the same commit, and is read from the point of view of each party

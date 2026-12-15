@@ -104,6 +104,43 @@ for (const file of walk(featureSkills).filter((path) => path.endsWith(".md"))) {
   }
 }
 
+// Contracts: contracts/<name>.md is the source, every plugin that holds a copy holds it identical.
+const contractsDir = join(root, "contracts");
+const contractSources = existsSync(contractsDir)
+  ? readdirSync(contractsDir).filter((file) => file.endsWith(".md"))
+  : [];
+const contractCopies = new Map(contractSources.map((file) => [file, 0]));
+for (const name of pluginNames) {
+  const dir = join(root, "plugins", name, "contracts");
+  if (!existsSync(dir)) continue;
+  for (const file of readdirSync(dir)) {
+    if (!contractCopies.has(file)) {
+      fail("contracts", `plugins/${name}/contracts/${file}: no source in contracts/`);
+      continue;
+    }
+    contractCopies.set(file, contractCopies.get(file) + 1);
+    if (readFileSync(join(dir, file), "utf8") !== readFileSync(join(contractsDir, file), "utf8")) {
+      fail("contracts", `plugins/${name}/contracts/${file}: differs from contracts/${file}`);
+    }
+  }
+}
+for (const [file, count] of contractCopies) {
+  if (count === 0) fail("contracts", `contracts/${file}: no plugin holds a copy`);
+}
+
+// A plugin never names another plugin: the handoff between two plugins goes through a contract.
+for (const name of pluginNames) {
+  const files = walk(join(root, "plugins", name)).filter((path) => /\.(md|json)$/.test(path));
+  for (const other of pluginNames.filter((candidate) => candidate !== name)) {
+    const patterns = [`/${other}:`, `plugins/${other}`, `${other}@agent-pack-project`];
+    for (const file of files) {
+      const text = readFileSync(file, "utf8");
+      const hit = patterns.find((pattern) => text.includes(pattern));
+      if (hit) fail("isolation", `${rel(file)}: names the plugin "${other}" ("${hit}")`);
+    }
+  }
+}
+
 // DEFAULT_USAGE.md is one bullet that names its own skill.
 for (const file of walk(join(root, "plugins")).filter((path) => path.endsWith("DEFAULT_USAGE.md"))) {
   const skill = file.split("/").at(-2);

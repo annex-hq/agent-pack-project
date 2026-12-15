@@ -16,6 +16,8 @@ One repository, one marketplace, several plugins:
 │       ├── .claude-plugin/plugin.json   # Claude Code manifest
 │       ├── .claude-plugin/icon.png      # square PNG, 512 to 2048 px
 │       ├── .cursor-plugin/plugin.json   # Cursor manifest — same metadata, separate file
+│       ├── contracts/                   # only for a plugin that is a party to a contract
+│       │   └── <contract-name>.md       # identical copy of the root source
 │       ├── skills/
 │       │   └── <skill-name>/SKILL.md
 │       ├── agents/                      # only for plugins that ship subagents
@@ -26,6 +28,8 @@ One repository, one marketplace, several plugins:
 │       ├── .mcp.json                    # only when the plugin ships an MCP client (Claude Code)
 │       ├── mcp.json                     # only when the plugin ships an MCP client (Cursor)
 │       └── README.md                    # what the plugin does, one line per skill/agent
+├── contracts/
+│   └── <contract-name>.md        # source of a handoff between plugins (see Contracts)
 ├── scripts/check.mjs             # repository checks, run by CI
 ├── .github/workflows/check.yml   # CI: the checks, the script tests and strict validation
 ├── LICENSE                       # covers every plugin
@@ -43,6 +47,32 @@ from `userConfig` in `.claude-plugin/plugin.json`. Cursor reads `mcp.json` and s
 `"mcpServers": "./mcp.json"` so an install that contains both files does not start
 `.mcp.json` instead. Use the same server name in both files. Put no token and no URL in
 either file: the person who enables the plugin fills those in.
+
+## Contracts between plugins
+
+Plugins are installed one by one, from one marketplace or from another, and an installed
+plugin is a copy of its own folder alone: a file outside it is not copied, and a path that
+reaches outside it is rejected. A plugin therefore never depends on another one, and never
+names it: no `/<plugin>:<skill>` command, no `plugins/<plugin>` path, no install name.
+
+When two plugins hand work to each other (one produces what the other consumes), the
+handoff is written once, as a **contract**:
+
+- The source is `contracts/<name>.md` at the repository root.
+- Each plugin that is a party carries an identical copy at
+  `plugins/<plugin>/contracts/<name>.md`. Its skills link to that copy with a relative
+  link, which resolves in the repository and once installed.
+- The text says what the artifact that passes between the plugins guarantees and what a
+  consumer may rely on, in host-neutral words, naming neither plugin. Each plugin works
+  alone with an artifact written by hand or by something else.
+- To change a contract, edit the source, copy it into every party in the same commit, and
+  read the change from the point of view of each party. Bump and log each party that
+  changes in behaviour.
+
+`scripts/check.mjs` fails when a copy differs from its source, when a copy has no source,
+when a source has no copy, and when a plugin names another one. Add a plugin's own
+shared-convention file (see Other rules) when only one plugin uses it; add a contract
+only when two plugins meet.
 
 ## Two levels: marketplace repo vs plugin
 
@@ -189,6 +219,7 @@ carries supporting files, and a command named like a skill is ignored.
   commits.
 - A shared convention used by several skills in one plugin belongs in one file at the
   plugin root (e.g. `CONVENTIONS.md`), referenced by each skill — never duplicated.
+  A convention shared by two plugins is a contract (see Contracts between plugins).
 
 ## Before adding or changing a skill or agent
 
@@ -231,8 +262,9 @@ to run and catches drift mechanically.
 `scripts/check.mjs` is that script for this repository: matching manifests, every plugin
 registered in `marketplace.json` and the README, a CHANGELOG heading for the manifest
 version, the same version in a skill's telemetry markers, valid relative links in
-Markdown, the one-bullet shape of each `DEFAULT_USAGE.md`, and no `gh` command in the `feature` skills
-outside its [tooling layer](plugins/feature/ARCHITECTURE.md). Run it with `node scripts/check.mjs`. The
+Markdown, the one-bullet shape of each `DEFAULT_USAGE.md`, no `gh` command in the `feature` skills
+outside its [tooling layer](plugins/feature/ARCHITECTURE.md), each plugin copy of a contract
+identical to its source, and no plugin naming another. Run it with `node scripts/check.mjs`. The
 `check` workflow (`.github/workflows/check.yml`) runs it, the plugins' Python tests, then
 `claude plugin validate --strict --profile directory` on every plugin, on each pull request and each push to
 `main`. Add a new mechanical rule to the script, not to a review habit.
