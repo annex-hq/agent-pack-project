@@ -37,6 +37,10 @@ One decision at a time.
 3. The user decides.
 4. Write the note.
 
+## Test strategy
+
+The note names the test levels and the **critical paths**: the journeys whose failure makes the product useless or loses data. Derive them from the brief's success criteria and capabilities. For each, record the level of proof the owner chooses. A critical path with no test is listed as an accepted risk, with its reason.
+
 ## Spikes
 
 A spike answers one precise question, written before starting.
@@ -68,6 +72,7 @@ The other notes stay in the project directory.
 - Every topic required by the brief's capabilities has its note.
 - No selected catalogue ticket leaves a technology choice open.
 - Every technical hypothesis of the brief is verified or explicitly marked as accepted.
+- The test strategy note lists the critical paths with their level of proof, or states that there are none.
 
 ## Does not do
 
