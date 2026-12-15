@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- `handoff` gives a neutral example of a skill to re-invoke, instead of naming a skill of another plugin.
+
 ## [0.1.0] - 2026-12-10
 
 Initial release.

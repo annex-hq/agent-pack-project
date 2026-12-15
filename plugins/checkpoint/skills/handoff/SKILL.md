@@ -27,7 +27,7 @@ unexplained shorthand, no assumption the reader watched this session happen.
 - **Next steps** — the concrete next action, not a vague direction. If there's a known
   blocker, name it.
 - **Pointers, not copies** — reference file paths and skills/agents worth re-invoking
-  (e.g. "re-run the `doc-sync` skill once the API shape settles"). Never duplicate
+  (e.g. "re-run the documentation skill once the API shape settles"). Never duplicate
   file contents into the handoff; the files themselves are the source of truth.
 
 ## Where it goes
