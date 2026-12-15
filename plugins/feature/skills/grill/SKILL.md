@@ -74,7 +74,10 @@ Work the tree **business first**, skipping any level the need already makes obvi
    behind a sign-in states that a test account exists. Do not ask whether the Project has
    a test suite or an e2e suite: the plugin keeps no configuration and the project's own
    tooling decides whether the check runs. Never write a scenario that only a full browser
-   journey could prove unless the need is that journey.
+   journey could prove unless the need is that journey. When the project's documentation
+   names critical paths, settle whether the need touches one; if it does, a scenario
+   proves that path at the level the documentation sets for it, and the feature tests
+   say so.
 8. **Cross-cutting** — for each of data migration, security and permissions, performance or
    limits, dependency changes and backward compatibility, **and every other cross-cutting
    standard the project's own documentation sets** (accessibility, design, a security

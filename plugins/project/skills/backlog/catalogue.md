@@ -16,7 +16,7 @@ The "Definition of done" column gives the acceptance criteria of the issue. Each
 | T4 | Documentation base: where the project's documentation lives, its structure and index, updated by each ticket | always | T1 | Index present, update rule written |
 | T5 | Configuration: configuration handling across environments, validated at startup (e.g. environment variables) | always | T1 | A start with invalid configuration fails clearly |
 | T6 | Persistence: data access and migration mechanism, with no business data structure (e.g. an ORM) | persisted data | T5 | An empty migration applies and rolls back |
-| T7 | Test strategy: chosen levels (unit, integration with data, end to end, accessibility) | always | T2, T6 if data | Each chosen level has a passing test |
+| T7 | Test strategy: chosen levels (unit, integration with data, end to end, accessibility) | always | T2, T6 if data | Each chosen level has a passing test, and each critical path of the test strategy note has a passing test at its level, run by the T8 pipeline; the critical paths and their levels are written in the project's documentation, so that the need analysis of features finds them |
 | T8 | Continuous integration: lint, typecheck, tests, build, performance and accessibility thresholds that fail the build, pull request and issue templates | always | T2, T7 | A test PR triggers the pipeline and the build fails when a threshold is exceeded |
 | T24 | Deployment: empty application delivered to staging and production, with continuous delivery | always | T5, T8 | A pull request gets a preview deployment that builds with no manual step; the production build command runs locally with the production environment name |
 

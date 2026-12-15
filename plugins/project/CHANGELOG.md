@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `decisions` records the critical paths and their level of proof in the test strategy; catalogue ticket T7 requires a passing test for each.
 - `framing`, `decisions` and the foundation catalogue no longer require a `docs/` directory: they refer to the project's documentation wherever it lives.
 
 ## [0.1.0] - 2026-12-15

@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `grill` settles whether a need touches a critical path named by the project's documentation, and proves it at its level.
 - The planning conventions no longer name a `docs/` directory: the project's documentation lives wherever the project keeps it.
 
 ### Added
