@@ -117,7 +117,9 @@ until the end of the run, and give its path to every sub-agent that reads the co
 ## 3. Check the specification is complete
 
 An issue that **already is a ticket** (acceptance criteria that can each be checked, no
-open question, a size one run holds) is built as it is: go to § 6.
+open question, a size one run holds) is built as it is: go to § 6. The
+[issue handoff contract](../../contracts/issue-handoff.md) says what an issue prepared
+elsewhere guarantees.
 
 Otherwise the issue must settle, in any wording: the problem and the outcome, the business
 rules, the acceptance scenarios, the feature-test decision and the boundaries tested, each

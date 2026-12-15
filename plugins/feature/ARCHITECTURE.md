@@ -34,3 +34,10 @@ unattended run executes.
    them.
 7. **Text loaded during a run is paid at every request.** Move a rule rather than copy it,
    and add a file or a level of reference only when it removes more than it costs.
+8. **Issues prepared elsewhere meet a contract.** What an issue written before this plugin
+   runs must guarantee (already a ticket, self-contained body, blocking links, a feature
+   brief file for a need still to analyse) is the
+   [issue handoff contract](contracts/issue-handoff.md), a copy of the root source shared
+   with the plugin that writes those issues. Read a change to `slicing.md` or to the
+   preflight of `ship-github-issue` against it, and change the source and every copy
+   together.
