@@ -128,15 +128,23 @@ for (const [file, count] of contractCopies) {
   if (count === 0) fail("contracts", `contracts/${file}: no plugin holds a copy`);
 }
 
-// A plugin never names another plugin: the handoff between two plugins goes through a contract.
+// A plugin never names another plugin, nor one of its hyphenated skills (a plain-word skill
+// name such as "design" is too common to search for).
+const hyphenatedSkills = (name) =>
+  readdirSync(join(root, "plugins", name, "skills")).filter((skill) => skill.includes("-"));
 for (const name of pluginNames) {
   const files = walk(join(root, "plugins", name)).filter((path) => /\.(md|json)$/.test(path));
   for (const other of pluginNames.filter((candidate) => candidate !== name)) {
     const patterns = [`/${other}:`, `plugins/${other}`, `${other}@agent-pack-project`];
+    const skillPatterns = hyphenatedSkills(other).map(
+      (skill) => new RegExp(`(?<![\\w-])${skill}(?![\\w-])`),
+    );
     for (const file of files) {
       const text = readFileSync(file, "utf8");
       const hit = patterns.find((pattern) => text.includes(pattern));
       if (hit) fail("isolation", `${rel(file)}: names the plugin "${other}" ("${hit}")`);
+      const skillHit = skillPatterns.find((pattern) => pattern.test(text));
+      if (skillHit) fail("isolation", `${rel(file)}: names a skill of the plugin "${other}"`);
     }
   }
 }
