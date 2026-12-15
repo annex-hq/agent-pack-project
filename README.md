@@ -16,6 +16,7 @@ Every plugin ships as a single source shared by both tools — see
 | [audit](plugins/audit) | Read a project and report on it: a handover sheet with its content, its git state and what comes next |
 | [doc](plugins/doc) | Scaffold and keep a project's documentation current, sized to the project |
 | [readme](plugins/readme) | Audit, generate and maintain a project README |
+| [project](plugins/project) | Prepare a project before any code: brief, decisions, design and executable issues |
 
 ## Install
 
@@ -30,6 +31,7 @@ claude plugin install checkpoint@agent-pack-project
 claude plugin install audit@agent-pack-project
 claude plugin install doc@agent-pack-project
 claude plugin install readme@agent-pack-project
+claude plugin install project@agent-pack-project
 ```
 
 To enable a plugin for every project on one machine, run the commands above once; they
@@ -44,6 +46,7 @@ claude plugin install checkpoint@agent-pack-project --scope project
 claude plugin install audit@agent-pack-project --scope project
 claude plugin install doc@agent-pack-project --scope project
 claude plugin install readme@agent-pack-project --scope project
+claude plugin install project@agent-pack-project --scope project
 ```
 
 This repository is public: installing from it needs no collaborator access.

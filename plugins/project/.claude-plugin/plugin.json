@@ -1,0 +1,9 @@
+{
+  "name": "project",
+  "version": "0.1.0",
+  "description": "Prepare a project before any code: frame it in a brief, make the structuring decisions, design the interface, and turn the roadmap into executable issues.",
+  "author": {
+    "name": "Julien La Vinh"
+  },
+  "license": "MIT"
+}

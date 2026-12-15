@@ -29,6 +29,11 @@
       "name": "readme",
       "source": "./plugins/readme",
       "description": "Audit, generate, and maintain a project README against a Standard Readme based structure."
+    },
+    {
+      "name": "project",
+      "source": "./plugins/project",
+      "description": "Prepare a project before any code: frame it in a brief, make the structuring decisions, design the interface, and turn the roadmap into executable issues."
     }
   ]
 }
