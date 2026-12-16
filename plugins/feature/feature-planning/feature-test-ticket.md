@@ -11,7 +11,7 @@ scenarios below say it does. The feature is built when this ticket runs.
 ## What to build
 
 Tests for the scenarios below, each at the level the scenario names (a service, a route, a
-page), and nothing else.
+page). No application code.
 
 ## Scenarios
 
@@ -24,14 +24,15 @@ page), and nothing else.
 ## Done when
 
 - [ ] Each scenario above has at least one test whose name contains its id.
-- [ ] Only tests were changed.
+- [ ] No application code was changed.
 - [ ] The tests pass against the built feature. A test that calls a model is checked without
       model calls instead: it runs after this ticket.
 
 ## Constraints
 
-- Write tests only; update an existing test only where a scenario above changes it.
-- Do not touch application code.
+- Do not touch application code. Write tests, and whatever the project's rules require with
+  them (documentation, generated files).
+- Update an existing test only where a scenario above changes it.
 - Run the tests against the built feature as you go, except those that call a model.
 - A test that fails because the feature does not do what its scenario says is not fixed by
   weakening the test or changing the application: stop and say what the feature does
@@ -44,5 +45,5 @@ choose an interpretation.
 
 ## Out of scope
 
-- Everything that is not a test.
+- Everything but the tests and what the project's rules require with them.
 ```

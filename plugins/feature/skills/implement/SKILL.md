@@ -81,8 +81,9 @@ needed, the options, your recommendation and what you expect from the person.
   worktree and branch.
 - When the review or the tests fail, send the ticket back once with the evidence, then fix
   it yourself. If it still fails, the ticket is blocked and nothing of it is merged.
-- The feature-test ticket changes tests only. When one of its tests shows that the feature
-  does not do what a scenario says, fix the application in a commit of its own that
+- The feature-test ticket changes no application code: only tests, and what the project's
+  rules require with them (documentation, generated files). When one of its tests shows that
+  the feature does not do what a scenario says, fix the application in a commit of its own that
   references the ticket owning that behaviour, then run the feature-test ticket again.
 - Never get a test or a check to pass by weakening, skipping or rewriting it; change a
   test only when the specification changes the behaviour it covers. Put this rule in every
