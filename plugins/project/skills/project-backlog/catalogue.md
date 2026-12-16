@@ -4,7 +4,7 @@ List of domain-independent tickets. The brief decides which ones are created, th
 
 Conditions used: the brief's capabilities (users, interface, API, agent entry point, persisted data).
 
-The "Definition of done" column gives the acceptance criteria of the issue. Each one is checkable from outside and becomes a checkbox. Each one is proved by the run before its pull request is merged: a check, a test, a preview or a local run. What can only be observed once the work is merged (production, staging, a real restore) is not a criterion: it is a verification of the person, in the "After the merge" section below. An entry too big for one run is split by the skill `backlog`.
+The "Definition of done" column gives the acceptance criteria of the issue. Each one is checkable from outside and becomes a checkbox. Each one is proved by the run before its pull request is merged: a check, a test, a preview or a local run. What can only be observed once the work is merged (production, staging, a real restore) is not a criterion: it is a verification of the person, in the "After the merge" section below. An entry too big for one run is split by the skill `project-backlog`.
 
 ## Skeleton
 

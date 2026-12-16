@@ -12,23 +12,23 @@ Cursor.
 
 | Skill                                  | Use when                              |
 | -------------------------------------- | ------------------------------------- |
-| [framing](skills/framing/SKILL.md)     | The user invokes `/project:framing`   |
-| [decisions](skills/decisions/SKILL.md) | The user invokes `/project:decisions` |
-| [design](skills/design/SKILL.md)       | The user invokes `/project:design`    |
-| [backlog](skills/backlog/SKILL.md)     | The user invokes `/project:backlog`   |
+| [project-framing](skills/project-framing/SKILL.md)     | The user invokes `/project:project-framing`   |
+| [project-decisions](skills/project-decisions/SKILL.md) | The user invokes `/project:project-decisions` |
+| [project-design](skills/project-design/SKILL.md)       | The user invokes `/project:project-design`    |
+| [project-backlog](skills/project-backlog/SKILL.md)     | The user invokes `/project:project-backlog`   |
 
 Run them in this order:
 
-1. `framing` writes the brief: the problem, who it is for, what is out of scope, measurable
+1. `project-framing` writes the brief: the problem, who it is for, what is out of scope, measurable
    success criteria, capabilities, hypotheses and risks, and the level of each later stage.
-2. `decisions` records the structuring decisions with the alternatives rejected, and
+2. `project-decisions` records the structuring decisions with the alternatives rejected, and
    verifies the technical hypotheses with throwaway spikes.
-3. `design` defines identity, tokens, base components and key journeys, when the project
+3. `project-design` defines identity, tokens, base components and key journeys, when the project
    has an interface.
-4. `backlog` writes the roadmap, creates the GitHub issues of the current increment from a
+4. `project-backlog` writes the roadmap, creates the GitHub issues of the current increment from a
    catalogue of foundation tickets, and writes one brief file per feature.
 
-None of them runs on its own. None writes into the code repository except `backlog`, which
+None of them runs on its own. None writes into the code repository except `project-backlog`, which
 creates issues there.
 
 ## What it hands over

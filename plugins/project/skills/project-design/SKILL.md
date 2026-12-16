@@ -1,5 +1,5 @@
 ---
-name: design
+name: project-design
 disable-model-invocation: true
 description: Define the design of a project that has an interface before it is built: identity, tokens (colours, typography, spacing), usage guide for the base components and key journeys screen by screen. Use after the brief and the decisions when the brief states an interface, before the backlog.
 ---
@@ -10,7 +10,7 @@ Makes sure a component can be coded without any visual choice left to make. No i
 
 ## Inputs
 
-- The active brief and the notes in `decisions/`. If they are missing, point to the skill `framing` or `decisions`.
+- The active brief and the notes in `decisions/`. If they are missing, point to the skill `project-framing` or `project-decisions`.
 - Trigger condition: the brief states an interface. Otherwise, say so and stop.
 - The level of the "design" stage set in the brief. `skipped`: say so and stop. `light`: identity and tokens only, journeys limited to the success criteria.
 - For an evolution: the existing design, extended and not redone.
@@ -42,4 +42,4 @@ design/
 
 ## Does not do
 
-Implements nothing: the coded design system is a construction ticket (catalogue of the skill `backlog`). Does not change the brief or the decisions.
+Implements nothing: the coded design system is a construction ticket (catalogue of the skill `project-backlog`). Does not change the brief or the decisions.

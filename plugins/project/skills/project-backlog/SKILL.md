@@ -1,5 +1,5 @@
 ---
-name: backlog
+name: project-backlog
 disable-model-invocation: true
 description: Turn the brief, the decisions and the design into a roadmap (increments, first usable increment named, deferred items), then create the GitHub issues of the current increment from the filtered foundations catalogue, and write one brief file per feature to run through need analysis and spec. Use once framing, decisions and design are done, or when a new increment starts.
 ---

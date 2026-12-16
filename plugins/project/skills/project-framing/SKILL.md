@@ -1,5 +1,5 @@
 ---
-name: framing
+name: project-framing
 disable-model-invocation: true
 description: Frame a new project or an evolution before any code. Writes the brief (problem, who for, out of scope, measurable success criteria, product capabilities, behaviours to carry over from an existing system, hypotheses and risks) and sets the level of each following stage. Use when starting a project, or when an evolution of an existing project must be framed, before technical decisions and before any ticket.
 ---
@@ -15,9 +15,9 @@ Pre-code documents live in a directory dedicated to the project, next to the cod
 ```
 <project-directory>/
   briefs/<slug>.md      active briefs
-  decisions/            decision notes (skill `decisions`)
-  design/               design (skill `design`)
-  roadmap.md            increments (skill `backlog`)
+  decisions/            decision notes (skill `project-decisions`)
+  design/               design (skill `project-design`)
+  roadmap.md            increments (skill `project-backlog`)
   archive/              delivered briefs and increments
 ```
 
@@ -84,4 +84,4 @@ Same process, with the existing code as the starting point. The brief is short a
 
 ## Does not do
 
-No technology choice (skill `decisions`). No detailed feature list and no ticket (skill `backlog`). No writing in the code repository.
+No technology choice (skill `project-decisions`). No detailed feature list and no ticket (skill `project-backlog`). No writing in the code repository.
