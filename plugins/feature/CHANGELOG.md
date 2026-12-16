@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - A ticket criterion states a result, not the way of working, and no prohibition stands in the way of the project's rules. The feature-test ticket allows the documentation and generated files those rules require, so it is no longer reported as a deviation for them.
+- The plan review fails, and blocks on, a criterion that only breaking a project rule can meet. The ticket review accepts the changes those rules require.
 
 ## [0.2.0] - 2026-12-16
 
