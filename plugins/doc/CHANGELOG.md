@@ -4,6 +4,13 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-16
+
+### Added
+
+- `docs_index.py --check` warns about a document left at the root when `docs/` already
+  holds documents; `doc-sync` reports it without moving it.
+
 ## [0.1.1] - 2026-12-16
 
 ### Fixed

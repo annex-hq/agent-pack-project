@@ -76,8 +76,12 @@ A project that has outgrown its shape (a `single-file` project needing a runbook
 migrated, and the update continues inside the shape already on disk.
 
 **Misplaced documents** are files named in the `flat` list above (`PRODUCT.md`,
-`ARCHITECTURE.md`, …) sitting at the root of a project that has no `docs/` and no
-`DOCUMENTATION.md`. The checker reports each one.
+`ARCHITECTURE.md`, …) sitting at the root of a project that has no document under
+`docs/` and no `DOCUMENTATION.md`. The checker reports each one.
+
+The checker also reports such a file when `docs/` already holds documents. Never move or
+merge that one on your own, since it may duplicate a document under `docs/`: name it in
+the report.
 
 Root trio in every shape: `README.md`, `AGENTS.md`, `CHANGELOG.md` (Keep a Changelog
 format, live `## [Unreleased]` section).

@@ -1,6 +1,6 @@
 {
   "name": "doc",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Scaffold and keep a project's documentation current, sized to the project.",
   "author": {
     "name": "Julien La Vinh"

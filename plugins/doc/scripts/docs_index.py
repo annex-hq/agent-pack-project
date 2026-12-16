@@ -49,7 +49,7 @@ FLAT_CATEGORY = {
     "TROUBLESHOOTING.md": "operations",
 }
 
-# Flat-shape names that are misplaced at the root when a project has no shape.
+# Flat-shape names that do not belong at the root.
 # DESIGN.md is left out: it is a root file in its own right.
 MISPLACED_AT_ROOT = frozenset(FLAT_CATEGORY) - {"DESIGN.md"}
 
@@ -514,12 +514,13 @@ def detect_shape(root: Path) -> str | None:
     return None
 
 
-def check_misplaced(root: Path, rep: Report) -> None:
+def check_root_documents(root: Path, rep: Report, has_docs: bool) -> None:
     """Warn about documents at the root that belong under docs/."""
     for child in sorted(root.iterdir()):
         if child.name in MISPLACED_AT_ROOT and child.is_file():
-            rep.warn("shape", child.name,
-                     f"document at the root, it belongs under docs/ (docs/{child.name})")
+            advice = ("docs/ already holds documents, merge it into them by hand"
+                      if has_docs else f"it belongs under docs/ (docs/{child.name})")
+            rep.warn("shape", child.name, f"document at the root, {advice}")
 
 
 def run_check(root: Path, today: date) -> dict:
@@ -547,10 +548,10 @@ def run_check(root: Path, today: date) -> dict:
                     f"({', '.join(sorted(TREE_DIR_NAMES))}), its documents are not indexed",
                 )
 
-    if shape is None and not single.is_file():
-        check_misplaced(root, rep)
-
     docs = collect_docs(root)
+    if docs or not single.is_file():
+        check_root_documents(root, rep, bool(docs))
+
     if docs_dir.is_dir() and not docs:
         rep.error("structure", "docs/", "no documents found under docs/")
         return _finish(rep, [], [])
