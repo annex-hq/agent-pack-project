@@ -49,6 +49,10 @@ FLAT_CATEGORY = {
     "TROUBLESHOOTING.md": "operations",
 }
 
+# Flat-shape names that are misplaced at the root when a project has no shape.
+# DESIGN.md is left out: it is a root file in its own right.
+MISPLACED_AT_ROOT = frozenset(FLAT_CATEGORY) - {"DESIGN.md"}
+
 TREE_DIR_NAMES = frozenset({"context", "architecture", "design", "decisions", "operations"})
 
 REQUIRED_FIELDS = ("title", "summary", "status", "last_verified", "covers")
@@ -510,6 +514,14 @@ def detect_shape(root: Path) -> str | None:
     return None
 
 
+def check_misplaced(root: Path, rep: Report) -> None:
+    """Warn about documents at the root that belong under docs/."""
+    for child in sorted(root.iterdir()):
+        if child.name in MISPLACED_AT_ROOT and child.is_file():
+            rep.warn("shape", child.name,
+                     f"document at the root, it belongs under docs/ (docs/{child.name})")
+
+
 def run_check(root: Path, today: date) -> dict:
     rep = Report()
     docs_dir = root / "docs"
@@ -535,6 +547,9 @@ def run_check(root: Path, today: date) -> dict:
                     f"({', '.join(sorted(TREE_DIR_NAMES))}), its documents are not indexed",
                 )
 
+    if shape is None and not single.is_file():
+        check_misplaced(root, rep)
+
     docs = collect_docs(root)
     if docs_dir.is_dir() and not docs:
         rep.error("structure", "docs/", "no documents found under docs/")
@@ -553,9 +568,8 @@ def run_check(root: Path, today: date) -> dict:
         return _finish(rep, docs, drift)
 
     if not docs:
-        rep.error("structure", "docs/", "no documents found under docs/")
-        return {"ok": False, "errors": rep.errors, "warnings": rep.warnings,
-                "documents": [], "summary": "no documents found under docs/"}
+        rep.warn("shape", ".", "undecided: neither docs/ nor DOCUMENTATION.md")
+        return _finish(rep, [], [])
 
     drift = []
     for doc in docs:
@@ -648,6 +662,8 @@ def main() -> int:
 
     if args.write:
         docs = collect_docs(root)
+        if not (root / "docs").is_dir():
+            parser.error(f"no docs/ directory under {root}, nothing to index")
         if not docs:
             parser.error(f"no documents found under {root / 'docs'}")
         index = root / "docs" / "INDEX.md"

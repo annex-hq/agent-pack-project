@@ -27,6 +27,7 @@ Never assume it, even on a repository that looks obviously empty.
 | `docs/` with subdirectories                 | `tree`                                                            |
 | `docs/` with markdown only at the top level | `flat`                                                            |
 | Neither                                     | undecided — pick one in Step 2                                    |
+| Neither, but `flat` documents at the root   | misplaced documents, not a shape — `flat`, move them in Step 3    |
 | Both `DOCUMENTATION.md` and `docs/`         | **stop and report it** — never merge or delete either on your own |
 
 **Inventory** — which owed files exist, which are placeholder-only.
@@ -74,6 +75,10 @@ A project that has outgrown its shape (a `single-file` project needing a runbook
 `flat` project needing numbered ADRs) is reported in the final report — never silently
 migrated, and the update continues inside the shape already on disk.
 
+**Misplaced documents** are files named in the `flat` list above (`PRODUCT.md`,
+`ARCHITECTURE.md`, …) sitting at the root of a project that has no `docs/` and no
+`DOCUMENTATION.md`. The checker reports each one.
+
 Root trio in every shape: `README.md`, `AGENTS.md`, `CHANGELOG.md` (Keep a Changelog
 format, live `## [Unreleased]` section).
 
@@ -89,19 +94,26 @@ continue with every other step that does not depend on it.
    `Cargo.toml` / `pyproject.toml` / existing `README.md` / source layout. If the
    project name or the one-sentence goal cannot be inferred, leave that placeholder
    and go on.
-2. **Create missing files only.** Never replace an existing file wholesale; merge in
+2. **Move misplaced documents** under `docs/`, keeping their names, before creating
+   anything. Use `git mv` for files tracked by git, a plain move otherwise. Then update
+   the links and paths that cite them (`README.md`, `AGENTS.md`, other root files, code
+   comments) and the relative links inside the moved files. `README.md`, `AGENTS.md` and
+   `CHANGELOG.md` never move. This is not the silent migration Step 2 rules out, which is
+   about going from one valid shape to another: here no shape exists yet. Points 4 and 6
+   then add their frontmatter, build the index and re-run the check.
+3. **Create missing files only.** Never replace an existing file wholesale; merge in
    missing sections when a file exists but is incomplete.
-3. **Frontmatter** on every file under `docs/` (or once at the top of `DOCUMENTATION.md`
+4. **Frontmatter** on every file under `docs/` (or once at the top of `DOCUMENTATION.md`
    in `single-file`): `title`, `summary` (one line, what the doc answers), `status`
    (`draft` | `verified` | `stale`), `last_verified` (`YYYY-MM-DD`, **never advance
    without actually reading the doc against the code**), `covers` (globs of the code it
    describes, `[]` if none). Freshly scaffolded ⇒ `status: draft`, today's date.
-4. **Judge existing documents, don't just fill gaps.** A complete doc set can be
+5. **Judge existing documents, don't just fill gaps.** A complete doc set can be
    entirely wrong — a confidently wrong `ARCHITECTURE.md` is worse than a missing one.
    For every document the checker flags as presumed-stale: read it against the code its
    `covers` globs point at, decide `current` / `stale` / `wrong`, and either fix it or
    mark it `stale` and say so. Never bump `last_verified` on a document nobody read.
-5. **Regenerate the index** (`flat`/`tree` only — `single-file` has none):
+6. **Regenerate the index** (`flat`/`tree` only — `single-file` has none):
    ```bash
    python3 ../../scripts/docs_index.py --project . --write
    python3 ../../scripts/docs_index.py --project . --check
@@ -110,7 +122,7 @@ continue with every other step that does not depend on it.
 ### The README, when a `readme-sync` skill is available
 
 Hand it the creation and fixing of `README.md`: follow `readme-sync` for that file
-instead of creating, merging into or fixing it as points 2 and 4 say. The hand-over keeps
+instead of creating, merging into or fixing it as points 3 and 5 say. The hand-over keeps
 this run's trigger:
 
 - **Asked** (the user asked for the documentation): `readme-sync` runs as asked, and
@@ -139,7 +151,8 @@ Without `readme-sync`, nothing in this section applies.
 - **Idempotent** — safe to re-run; minimal diff every time.
 - **No forced migration.** A repository documenting itself differently already wins —
   report the divergence once, follow it, never move files to match this skill's
-  structure without being asked.
+  structure without being asked. Misplaced documents (Step 2) are not such a
+  divergence: move them.
 - **Never invent a project fact.** Leave the placeholder visible and name it in the
   report.
 - Do not commit changes unless the user asks.
@@ -149,6 +162,6 @@ Without `readme-sync`, nothing in this section applies.
 1. Presumed-stale documents first (with day counts) — the finding a human wouldn't
    catch by skimming.
 2. Structural findings (missing frontmatter, dead `covers` globs, broken links).
-3. Created / merged / skipped (already present) / left unfilled, and why.
+3. Moved (old → new path) / created / merged / skipped (already present) / left unfilled, and why.
 4. The single next useful step — usually the architecture document, since it unblocks
    every later session.

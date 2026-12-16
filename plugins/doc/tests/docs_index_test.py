@@ -221,6 +221,48 @@ class DocsIndexExtraTests(unittest.TestCase):
                 for e in result["errors"]
             ), result["errors"])
 
+    def test_root_documents_without_docs_are_misplaced_not_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("README.md", "AGENTS.md", "DESIGN.md", "PRODUCT.md", "DECISIONS.md"):
+                (root / name).write_text(f"# {name}\n", encoding="utf-8")
+            result = docs_index.run_check(root, TODAY)
+            self.assertEqual(result["errors"], [])
+            self.assertEqual(
+                [w["file"] for w in result["warnings"]],
+                ["DECISIONS.md", "PRODUCT.md", "."],
+            )
+            self.assertIn("belongs under docs/", result["warnings"][0]["message"])
+            self.assertIn("undecided", result["warnings"][-1]["message"])
+
+    def test_empty_docs_keeps_its_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "ARCHITECTURE.md").write_text("# Architecture\n", encoding="utf-8")
+            result = docs_index.run_check(root, TODAY)
+            self.assertEqual(
+                [e["message"] for e in result["errors"]], ["no documents found under docs/"])
+            self.assertEqual([w["file"] for w in result["warnings"]], ["ARCHITECTURE.md"])
+
+    def test_root_names_are_not_misplaced_once_a_shape_exists(self):
+        for shaped in ("DOCUMENTATION.md", "docs/PRODUCT.md", "docs/context/PRODUCT.md"):
+            with self.subTest(shaped), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                self._write_doc(root / shaped, "Product")
+                (root / "ARCHITECTURE.md").write_text("# Architecture\n", encoding="utf-8")
+                result = docs_index.run_check(root, TODAY)
+                self.assertNotIn("ARCHITECTURE.md", [w["file"] for w in result["warnings"]])
+
+    def test_write_without_docs_says_the_directory_is_absent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            res = subprocess.run(
+                ["python3", str(SCRIPT), "--project", tmp, "--write"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(res.returncode, 2)
+            self.assertIn("no docs/ directory", res.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
