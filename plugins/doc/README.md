@@ -19,5 +19,6 @@ ADRs for a big one.
 
 [`scripts/docs_index.py`](scripts/docs_index.py) is a deterministic, stdlib-only Python
 checker: it regenerates `docs/INDEX.md` and flags documentation that has fallen behind
-the code it describes, with zero model calls. Run its test suite with
+the code it describes, with zero model calls. It also reports documents left at the root
+of a project that has no `docs/` yet; `doc-sync` moves them under `docs/`. Run its test suite with
 `python3 tests/docs_index_test.py`.
