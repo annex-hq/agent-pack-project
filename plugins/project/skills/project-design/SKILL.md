@@ -10,7 +10,7 @@ Makes sure a component can be coded without any visual choice left to make. No i
 
 ## Inputs
 
-- The active brief and the notes in `decisions/`. If they are missing, point to the skill `project-framing` or `project-decisions`.
+- The active brief and the decision notes, in the document place. If they are missing, point to the skill `project-framing` or `project-decisions`.
 - Trigger condition: the brief states an interface. Otherwise, say so and stop.
 - The level of the "design" stage set in the brief. `skipped`: say so and stop. `light`: identity and tokens only, journeys limited to the success criteria.
 - For an evolution: the existing design, extended and not redone.
@@ -24,15 +24,9 @@ Makes sure a component can be coded without any visual choice left to make. No i
 
 Each point is validated with the user before the next one.
 
-## Output: `design/`
+## Output: the design documents, in the document place
 
-```
-design/
-  identity.md
-  tokens.md
-  component-guide.md
-  journeys/<name>.md
-```
+One document each for identity, tokens and the component guide, and one document per journey. An image or a sketch is embedded in its document with the upload mechanism of the tool that reaches the place.
 
 ## Passing criterion
 

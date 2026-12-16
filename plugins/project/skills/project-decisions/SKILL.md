@@ -10,7 +10,7 @@ Makes sure no ticket forces an agent to pick a technology by default. A decision
 
 ## Inputs
 
-- The active brief (`<project-directory>/briefs/<slug>.md`). If it is missing, stop and point to the skill `project-framing`.
+- The active brief, in the document place. If it is missing, stop and point to the skill `project-framing`.
 - The level of the "decisions" stage set in the brief. `skipped`: say so and stop. `light`: handle only the costly or irreversible decisions.
 - For an evolution: the existing code and its documentation. A decision already made is not reopened without a written reason.
 
@@ -48,7 +48,7 @@ A spike answers one precise question, written before starting.
 - The result is written in the relevant decision note or in the hypothesis line of the brief. Then the code is deleted.
 - No spike code is kept.
 
-## Output: `decisions/<slug>.md`, one note per decision
+## Output: one note per decision, one document each in the document place
 
 ```
 # <decision>
@@ -65,7 +65,7 @@ Date: <YYYY-MM-DD>
 
 "Constraint on the code: yes" tells the skill `project-backlog` that this rule is to be carried into the repository's documentation by the issue that makes it true. Then add a complete **documentation draft**, in the project's decision-record format (ADR-NNNN left for the implementation), only if the decision is hard to reverse, surprising without its context, and the result of a real trade-off. Otherwise one line stating the rule is enough. This skill does not write it into the repository: the implementation does, in the same change as the code.
 
-The other notes stay in the project directory.
+The other notes stay in the document place.
 
 ## Passing criterion
 

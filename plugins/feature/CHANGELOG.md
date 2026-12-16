@@ -4,6 +4,13 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- `to-spec` completes a feature already on the board, with the brief extract it carries as part of the source, instead of creating a second one.
+- The issue handoff contract hands a feature over as a board item.
+
 ## [0.2.0] - 2026-12-16
 
 ### Changed

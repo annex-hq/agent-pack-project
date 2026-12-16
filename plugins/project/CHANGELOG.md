@@ -4,6 +4,15 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The preparation documents live in a document place and each feature is one item on a feature board, both named by the user (a tracker project such as Linear works for both), instead of a directory of files next to the code repository.
+- `project-backlog` creates one feature item per feature on the feature board, carrying its brief, instead of one brief file.
+- `project-design` embeds images in its design documents.
+- The issue handoff contract hands a feature over as a board item that the need analysis completes.
+
 ## [0.1.1] - 2026-12-16
 
 ### Changed

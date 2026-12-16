@@ -8,25 +8,21 @@ description: Frame a new project or an evolution before any code. Writes the bri
 
 Produces the brief: what is built, what is not built, and under which conditions it counts as a success. No code, no technology, no ticket.
 
-## Project directory
+## Places
 
-Pre-code documents live in a directory dedicated to the project, next to the code repository, never inside it.
+Pre-code work lives outside the code repository, in two places:
 
-```
-<project-directory>/
-  briefs/<slug>.md      active briefs
-  decisions/            decision notes (skill `project-decisions`)
-  design/               design (skill `project-design`)
-  roadmap.md            increments (skill `project-backlog`)
-  archive/              delivered briefs and increments
-```
+| Place | What it holds |
+|---|---|
+| **Document place** | one container for the project, with its brief (this skill), its decision notes (skill `project-decisions`), its design (skill `project-design`), its roadmap (skill `project-backlog`), and what is delivered, archived |
+| **Feature board** | the features of the roadmap, one item each (skill `project-backlog`) |
 
-If the path is not given, ask for it once, then reuse it. Create missing folders.
+They may be one product or two (for example one project of a tracker such as Linear that holds both the documents and the items). The user names them. For a place not named, propose one inference in a single line and let the user correct it: a connected tool that reaches a tracker with projects, documents and items is the first candidate for both places. Ask only when nothing can be inferred. Then reuse the answer. Reach each with the tool at hand (a connected connector, a command-line client, the file system). If no tool reaches a place, write the text and say where to paste it: never claim something was written that was not. Create the project's container in the document place when it does not exist.
 
 ## Inputs
 
 - New project: an idea, however vague.
-- Evolution: the existing code and its documentation, read before the first question. The previous delivered brief is in `archive/`: read it, never edit it.
+- Evolution: the existing code and its documentation, read before the first question. The previous delivered brief is archived in the document place: read it, never edit it.
 
 ## Process
 
@@ -46,7 +42,7 @@ A conversation, one question at a time, each with your recommendation. Do not wr
 7. **Reuse of an existing system** (when the project takes over the principle of a system whose sources are available). Read the sources yourself. Ask why the project starts from scratch, and record it: the success criteria follow from it. Then write the "Behaviours to carry over" section: what the system does, with precise rules and values (numbers, limits, states, transitions), as observable behaviour. No file name, module, table or technology of the old system. Separate what is carried over, what is dropped and what changes. The following sessions do not have the sources: what is not written here is lost.
 8. **Level of each stage.** Propose, for decisions, design, backlog, skeleton, base, operations: `full`, `light` or `skipped`, with a one-line justification drawn from the type and size. The user validates. The other skills apply these levels without reopening them.
 
-## Output: `briefs/<slug>.md`
+## Output: the brief, one document in the document place
 
 ```
 # <name>
@@ -80,7 +76,7 @@ The skill stops when:
 
 ## Evolution
 
-Same process, with the existing code as the starting point. The brief is short and carries only the delta. Never edit a delivered brief: archive it (status `delivered`, folder `archive/`) and write a new one.
+Same process, with the existing code as the starting point. The brief is short and carries only the delta. Never edit a delivered brief: archive it (status `delivered`) and write a new one.
 
 ## Does not do
 

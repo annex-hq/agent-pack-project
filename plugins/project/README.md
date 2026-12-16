@@ -4,8 +4,7 @@
 /plugin install project --marketplace annex-hq/agent-pack-project
 ```
 
-Prepare a project before any code. The preparation documents live in a directory of their
-own, next to the code repository, never inside it. It is compatible with Claude Code and
+Prepare a project before any code. The preparation documents live in a place of their own, never inside the code repository, and each feature waits on a feature board as one item. It is compatible with Claude Code and
 Cursor.
 
 ## Skills
@@ -26,14 +25,14 @@ Run them in this order:
 3. `project-design` defines identity, tokens, base components and key journeys, when the project
    has an interface.
 4. `project-backlog` writes the roadmap, creates the GitHub issues of the current increment from a
-   catalogue of foundation tickets, and writes one brief file per feature.
+   catalogue of foundation tickets, and puts one feature per item on the feature board, each carrying its brief.
 
 None of them runs on its own. None writes into the code repository except `project-backlog`, which
 creates issues there.
 
 ## What it hands over
 
-The issues and the feature brief files follow the
+The issues and the feature briefs follow the
 [issue handoff contract](contracts/issue-handoff.md). Whatever builds the issues relies on
 that text alone: the plugin works with any builder that meets it, and a builder meets it
 with an issue written by hand.

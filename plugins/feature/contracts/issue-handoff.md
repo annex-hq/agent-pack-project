@@ -1,7 +1,7 @@
 # Issue handoff
 
 What passes from the work that prepares a project to the work that builds it: executable
-issues in the tracker, and one brief file per feature. This text is the whole agreement. The
+issues in the tracker, and one feature brief per feature on the feature board. This text is the whole agreement. The
 side that writes the issues guarantees it; the side that builds them relies on it. Each side
 works alone with an issue written by hand or by something else that meets it.
 
@@ -41,11 +41,12 @@ The agent that builds it sees the repository and the issue body, nothing else. S
 - A documentation draft goes, in full, to the one issue whose behaviour makes it true, with
   a criterion that it is written.
 
-## Feature brief file
+## Feature brief
 
 A feature that needs its need analysed and specified before it becomes issues is handed over
-as one Markdown file. The file is self-contained: the party that reads it sees the
-repository's docs and code, not the project's preparation documents. It holds:
+as one item on the feature board, in its "to analyse" state. The item is self-contained: the
+party that reads it sees the repository's docs and code, not the project's preparation
+documents. Its body holds:
 
 - the project in two lines (what it is, the stack, the layers) and the numbers of the
   foundation issues the feature builds on;
@@ -56,7 +57,10 @@ repository's docs and code, not the project's preparation documents. It holds:
 - what belongs to a later increment, named as out of scope, with the constant to use
   meanwhile.
 
-Nothing is shared by reference between two files: each repeats the context it needs.
+Nothing is shared by reference between two items: each repeats the context it needs.
+
+The party that specifies the need completes that same item with the spec. It does not create
+a second item for the feature.
 
 ## Starting point
 
