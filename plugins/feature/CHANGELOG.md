@@ -6,6 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `linear-add` records an idea in the backlog of a Linear project.
+- `linear-work` takes a Linear feature from its need analysis to its spec and its GitHub issue,
+  saving results and statuses in Linear, and resumes where the item stands.
+
 ### Changed
 
 - `to-spec` completes a feature already on the board, with the brief extract it carries as part of the source, instead of creating a second one.

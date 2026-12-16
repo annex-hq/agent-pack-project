@@ -33,6 +33,24 @@ issue; type the same command again once answered. It needs `gh` authenticated wi
 `project` scope and write access to the repository. A
 permission mode that lets commands run without asking keeps the run unattended.
 
+## Features on Linear
+
+For a project whose features live in Linear. Two commands, nothing to prepare in the
+repository:
+
+1. `/feature:linear-add <idea>` records the idea in the `Backlog`.
+2. `/feature:linear-work [item]` moves a feature forward from where it stands: the analysis
+   of `grill` (`Grilled`), the spec of `to-spec` (`Specified`), then a GitHub issue holding
+   that spec (`In Progress`). Without an item, it proposes the next one.
+
+The analysis is saved on the item after each round, so the same command resumes it in a new
+session. Approving the spec also opens the GitHub issue, unless you ask to keep it in Linear.
+An item turns `Done` once its change is in production, checked at the next command. The
+first time, give the Linear project's link; the project description then names the
+repository. The team needs the statuses `Backlog`, `Grilled`, `Specified`, `In Progress` and
+`Done`: the commands name the missing ones, which you add in Linear. It needs a Linear
+connector and `gh`.
+
 ## Preparing a project for unattended runs
 
 Type `/feature:init-ship` once in a project where issues are built with nobody watching. It
@@ -63,6 +81,8 @@ a fresh worktree, adds the rule to the project's `AGENTS.md`, and commits nothin
 | [init-ship](skills/init-ship/SKILL.md)                 | The user invokes `/feature:init-ship`                                   |
 | [ship-github-issue](skills/ship-github-issue/SKILL.md) | The user invokes `/feature:ship-github-issue <issue> [--base <branch>]` |
 | [implement](skills/implement/SKILL.md)                 | The user invokes `/feature:implement <tickets>`                         |
+| [linear-add](skills/linear-add/SKILL.md)               | The user invokes `/feature:linear-add <idea>`                           |
+| [linear-work](skills/linear-work/SKILL.md)             | The user invokes `/feature:linear-work [item]`                          |
 | [plan](skills/plan/SKILL.md)                           | The user invokes `/feature:plan <idea>`                                 |
 | [to-spec](skills/to-spec/SKILL.md)                     | The user invokes `/feature:to-spec`                                     |
 | [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes `/feature:to-tickets`                                  |
