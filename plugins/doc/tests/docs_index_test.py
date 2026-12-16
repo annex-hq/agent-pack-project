@@ -245,14 +245,25 @@ class DocsIndexExtraTests(unittest.TestCase):
                 [e["message"] for e in result["errors"]], ["no documents found under docs/"])
             self.assertEqual([w["file"] for w in result["warnings"]], ["ARCHITECTURE.md"])
 
-    def test_root_names_are_not_misplaced_once_a_shape_exists(self):
-        for shaped in ("DOCUMENTATION.md", "docs/PRODUCT.md", "docs/context/PRODUCT.md"):
+    def test_root_document_beside_docs_is_to_merge_by_hand(self):
+        for shaped in ("docs/PRODUCT.md", "docs/context/PRODUCT.md"):
             with self.subTest(shaped), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 self._write_doc(root / shaped, "Product")
                 (root / "ARCHITECTURE.md").write_text("# Architecture\n", encoding="utf-8")
                 result = docs_index.run_check(root, TODAY)
-                self.assertNotIn("ARCHITECTURE.md", [w["file"] for w in result["warnings"]])
+                messages = [w["message"] for w in result["warnings"]
+                            if w["file"] == "ARCHITECTURE.md"]
+                self.assertEqual(len(messages), 1)
+                self.assertIn("by hand", messages[0])
+
+    def test_single_file_shape_ignores_root_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._write_doc(root / "DOCUMENTATION.md", "Documentation")
+            (root / "ARCHITECTURE.md").write_text("# Architecture\n", encoding="utf-8")
+            result = docs_index.run_check(root, TODAY)
+            self.assertNotIn("ARCHITECTURE.md", [w["file"] for w in result["warnings"]])
 
     def test_write_without_docs_says_the_directory_is_absent(self):
         with tempfile.TemporaryDirectory() as tmp:
