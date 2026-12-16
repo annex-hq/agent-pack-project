@@ -26,7 +26,7 @@ The "Definition of done" column gives the acceptance criteria of the issue. Each
 |---|---|---|---|---|
 | T9 | Observability: structured logs, error handling, error tracking and alerts | always | T24 | An error triggered in a local or preview run is visible in the logs and reaches the error tracking |
 | T17a | Exposure security: security headers and rate limiting, before anything is exposed to the outside | interface, API or agent entry point | T24 | Headers are verified on a build served locally, the limit is tested |
-| T23 | Design system: tokens and base components according to `design/` | interface | T24 | The base components exist and follow the guide |
+| T23 | Design system: tokens and base components according to the design documents | interface | T24 | The base components exist and follow the guide |
 | T10 | Interface structure: layout, navigation, search-engine basics, accessibility, performance | interface | T23 | The T8 thresholds pass on the base pages. The project's standards for SEO, accessibility and performance are written in the project's documentation, so that the need analysis of features finds them |
 | T11 | Business layer: a single layer of business logic called by every entry point. Each operation receives the identity and rights of the caller. No code split is imposed | users, or several entry points to the business logic | T6 if data, T9 | The rule is documented and tested on one operation |
 | T12 | Server-side authentication: users, roles, sessions, initial administrator account | users | T11 | The login journey works end to end in an automated test |

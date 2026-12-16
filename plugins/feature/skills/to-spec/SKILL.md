@@ -23,7 +23,9 @@ is a defect.
 ## Step 1 — Load the source
 
 In order of preference: the **Settled so far** of `grill` in this conversation; a feature,
-issue or document the user points at (read its body and comments); the conversation itself.
+issue or document the user points at (read its body and comments; a feature handed over to
+be analysed carries an extract of the project's brief, which is part of the source); the
+conversation itself.
 
 If the understanding is not agreed, or an open question blocks a decision the spec needs,
 **stop**: list the blocking questions and recommend finishing `grill`. Do not fill the gap.
@@ -65,8 +67,10 @@ put the weight on Implementation and Testing decisions.
 2. Search the board for overlapping features; show any hit.
 3. Show the full draft and the title — a real title, not a placeholder. Publish only on
    explicit approval.
-4. Create the feature with the tool at hand for that board (see Conventions); with none,
-   hand the text over for pasting.
+4. When the source is a feature already on the board, update that item with the approved
+   spec: its brief extract stays the context of the need, and no second item is created.
+   Otherwise create the feature with the tool at hand for that board (see Conventions);
+   with none, hand the text over for pasting.
 5. Report the feature's link and tell the person to run the `to-tickets` skill **in
    this same conversation**, so the spec never has to be fetched back (Handing over to the
    next step, in the conventions). You cannot start it yourself.
