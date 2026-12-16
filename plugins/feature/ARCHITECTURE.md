@@ -4,11 +4,12 @@ For whoever changes a skill of this plugin. No skill loads this file.
 
 ## Layers
 
-| Layer    | Skills                           | Deals with                                                                                            |
-| -------- | -------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Thinking | `grill`, `to-spec`, `to-tickets` | The need and how to slice it. Publishes with the tool at hand.                                        |
-| Building | `implement`                      | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
-| Tooling  | `ship-github-issue` (GitHub)     | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
+| Layer    | Skills                               | Deals with                                                                                            |
+| -------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Thinking | `grill`, `to-spec`, `to-tickets`     | The need and how to slice it. Publishes with the tool at hand.                                        |
+| Building | `implement`                          | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
+| Tooling  | `ship-github-issue` (GitHub)         | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
+| Tooling  | `linear-add`, `linear-work` (Linear) | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
 
 `explore` and `init-ship` stand apart from these layers. `init-ship` writes, in a target
 project, the `agent-setup.json` file and the commands it names, which whatever launches an
