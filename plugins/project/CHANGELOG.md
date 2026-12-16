@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `project-backlog` creates one feature item per feature on the feature board, carrying its brief, instead of one brief file.
 - `project-design` embeds images in its design documents.
 - The issue handoff contract hands a feature over as a board item that the need analysis completes.
+- The issue handoff contract asks that an acceptance criterion state a result, not the way of working, and forbid nothing the repository's rules require.
 
 ## [0.1.1] - 2026-12-16
 

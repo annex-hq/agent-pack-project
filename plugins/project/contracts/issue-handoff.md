@@ -24,6 +24,8 @@ The agent that builds it sees the repository and the issue body, nothing else. S
   checkboxes. Anything observable only after the merge (production, staging, a real restore)
   goes in a separate section for the person, as plain lines without checkboxes, because an
   issue with a criterion left open is not delivered;
+- states in each of those criteria a result, not the way of working, and forbids nothing the
+  repository's own rules require (documentation, generated files);
 - names its test cases and the interface under test in **Tests**, or says
   `Tests: none — <reason>` and names the existing check that guards the change.
 

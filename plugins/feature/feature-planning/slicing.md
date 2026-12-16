@@ -66,6 +66,10 @@ Then make every acceptance criterion able to fail: name the observation that wou
 false, and check that it fails at the starting commit, is satisfiable inside this ticket
 alone, and derives from the spec. Rewrite or drop any that misses one.
 
+A criterion states a result that can be verified, not the way of working. A prohibition names
+what must stay as it is ("no application code was changed"), not which files may be touched,
+and never stands in the way of the project's own rules (documentation, generated files).
+
 **Sequence for shared state, and set interfaces once.** Tickets run one after another on a
 feature branch, but a system may run independent ones side by side, and a ticket only sees
 what is already merged. So:
