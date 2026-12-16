@@ -29,9 +29,9 @@ skipped. A reviewer that is an agent returns the same table.
 When `ship-github-issue` or `implement` has an agent run the plan review or the feature review:
 
 - A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
-  ticket carries, a test no correct code can pass, a command that cannot run, or wrong
-  behaviour. Any other `fail` is a **remark**: the reviewer marks it so, and it is reported
-  and left unfixed.
+  ticket carries, a criterion that only breaking a project rule can meet, a test no correct
+  code can pass, a command that cannot run, or wrong behaviour. Any other `fail` is a
+  **remark**: the reviewer marks it so, and it is reported and left unfixed.
 - A review is run in full once. When that finds blocking fails, fix them and have a new
   reviewer check those corrections and what they changed, nothing else.
 - A blocking fail left after this second review is fixed without another one, covered by a
@@ -85,6 +85,10 @@ Run after the tickets are published and before any is built.
 15. **Prerequisites exist.** Every package, file, record or decision a ticket names exists on
     the branch work starts from, or is created by a ticket it is blocked by. *Evidence*: per
     name, where it is (branch, or ticket number). *On fail*: merge the prerequisite first.
+16. **Project rules allow every criterion.** Each criterion can be met while following the
+    project's rules (its agent instructions such as `AGENTS.md`, conventions, decision
+    records). *Evidence*: per criterion that fails, the rule it would break. *On fail*:
+    rewrite the criterion before publishing.
 
 ## Ticket review (each pull request)
 
@@ -96,7 +100,8 @@ Run after the tickets are published and before any is built.
    `fail`.
 3. **Tests sit at the agreed seams** and check behaviour, not implementation details.
 4. **Nothing in "Out of scope" was touched**, and the diff holds no change the ticket
-   does not call for. *On fail*: ask to split the extra change out.
+   does not call for. A change the project's rules require with it (documentation, generated
+   files) is called for. *On fail*: ask to split the extra change out.
 5. **The documentation update is written** as drafted, when the ticket carries one.
 6. **The project's own checks pass** — and were not weakened (no skipped test, loosened
    assertion, or removed check to get green).
