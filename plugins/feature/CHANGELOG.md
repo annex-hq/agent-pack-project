@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A ticket criterion states a result, not the way of working, and no prohibition stands in the way of the project's rules. The feature-test ticket allows the documentation and generated files those rules require, so it is no longer reported as a deviation for them.
 - The plan review fails, and blocks on, a criterion that only breaking a project rule can meet. The ticket review accepts the changes those rules require.
 - The state comment of `ship-github-issue` has a fixed text that says what it is for, that nothing is expected from the reader, and where the committed tickets are.
+- The feature-test ticket has a Tests section, as every ticket must: one case per scenario, the interfaces under test and where the tests go.
 
 ## [0.2.0] - 2026-12-16
 
