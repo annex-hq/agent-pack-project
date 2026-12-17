@@ -11,8 +11,12 @@ analysis comment, changing item statuses as this file and the skill say, linking
 issue to its item, and adding the two lines below to the project description. Publishing a
 spec still needs the person's approval of its exact content. Nothing else is approved.
 
-Where [CONVENTIONS.md](../feature-planning/CONVENTIONS.md) or a step file says otherwise
-about publishing or about the next step, this file and the skill that was typed win.
+## Writing on Linear and GitHub
+
+- Show any overlapping item or issue before creating one.
+- Never close, retitle or rewrite an item or issue the person did not ask you to change.
+- Apply a label only if it exists; if it does not, ask before creating it.
+- Report what was written and what was not. Never claim a write that did not happen.
 
 ## Access
 

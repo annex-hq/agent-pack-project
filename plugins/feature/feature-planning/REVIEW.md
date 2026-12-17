@@ -13,7 +13,7 @@ the tickets, and a review sheet on the feature.
 
 | Review         | When                                                | Reviewer sees                                           | Run by                                                    |
 | -------------- | --------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| **Plan**        | Before the tickets are built                        | Spec, tickets as published, review sheet                | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
+| **Plan**        | Before the tickets are published                    | Spec, drafted tickets, review sheet                     | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
 | **Ticket**      | Each ticket's pull request, into the feature branch | The ticket body, the diff, the check results            | whoever reviews the ticket                                |
 | **Feature**     | The finished feature, before it merges              | The feature body, the review sheet, the cumulative diff | whoever reviews the feature, or `implement`               |
 
@@ -41,7 +41,7 @@ When `ship-github-issue` or `implement` has an agent run the plan review or the 
 
 ## Plan review (before the build)
 
-Run after the tickets are published and before any is built.
+Run on the drafted tickets, before they are published and before any is built.
 
 1. **Every rule is covered.** Each business rule `R*` of the spec appears in at least one
    ticket's "Done when". *Evidence*: the review sheet's matrix has no empty rule row.
@@ -66,9 +66,8 @@ Run after the tickets are published and before any is built.
    an outcome for it, or the spec says it is not concerned and why.
 10. **No decision hidden in a ticket.** Nothing in a ticket body answers a question the
     spec lists as open.
-11. **Tickets are readable.** Each ticket has a title and a body, is a child of the feature
-    where the tracker has such links, and its blockers are set. *Evidence*: the checks table
-    of **Validate the tickets** in [slicing.md](slicing.md).
+11. **Tickets are readable.** Each ticket has a title and a body, and states its blockers.
+    *Evidence*: the checks table of **Validate the tickets** in [slicing.md](slicing.md).
 12. **Tests are named first.** Each ticket has a Tests section — a named case for each rule
     and scenario it carries, the interface under test, the test file and framework — or an
     explicit `Tests: none` with its reason and the existing check that guards it.
@@ -123,8 +122,9 @@ Run after the tickets are published and before any is built.
 4. **No scope creep** across the whole diff against the spec's Out of scope.
 5. **Documentation updates** are all written, and the index or entry each names exists.
 6. **Cross-feature regression.** The project's full check suite passes on the feature
-   branch, not only the per-ticket runs. In an agent review, tests calling a model are
-   apart: they run after.
+   branch, not only the per-ticket runs. *Evidence*: the commands and their result on the
+   reviewed commit. A reviewer given that result reads it and does not run the suite again.
+   In an agent review, tests calling a model are apart: they run after.
 7. **The feature body still describes what was built.** If the work diverged, say where.
 8. **The code holds no defect.** Reading the cumulative diff, and running what looks
    doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,

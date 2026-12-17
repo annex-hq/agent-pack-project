@@ -28,6 +28,14 @@ page). No application code.
 - [ ] The tests pass against the built feature. A test that calls a model is checked without
       model calls instead: it runs after this ticket.
 
+## Tests
+
+- **Interface under test**: <for each scenario, the service, route or page it names, with its
+  name, inputs and outputs>
+- **Where**: <test files to add or extend, framework already in use>
+
+- <One case per scenario kept, by its id and name, with the rules it covers: `S1` (`R1`)>
+
 ## Constraints
 
 - Do not touch application code. Write tests, and whatever the project's rules require with

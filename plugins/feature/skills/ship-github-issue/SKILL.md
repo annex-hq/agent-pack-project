@@ -143,19 +143,16 @@ blocked by every other one.
 Then have **a sub-agent that saw none of the drafting** run the plan review of
 [REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its
 effort. Give it the specification, the draft tickets with their blockers and the matrix; it
-reads the repository and changes nothing. Item 11 is judged on the drafts. Correct and
+reads the repository and changes nothing. Correct and
 review again only as that file says for agent reviews: a fix that needs a decision is a
 stop. Run the review yourself when the host cannot start a sub-agent.
 
-Where `to-tickets` waits for the person, this applies instead:
+Nothing here waits for a person:
 
-| `to-tickets`                                              | Here                          |
-| --------------------------------------------------------- | ----------------------------- |
-| Review the list with the user and iterate until approved  | The plan review replaces it |
-| The user confirms or overrules each `fail`                | The agent review rules decide |
-| Publish only with explicit approval, then ask to validate | Approved by this run; go on   |
-| Hand over by naming the command to type                   | Go on to § 6                  |
-| Send the user back to `grill`                             | Stop (§ 9) with the question  |
+- the plan review stands for the approval of the ticket list;
+- the agent review rules decide each `fail`;
+- publishing the plan and the tickets is approved by this run: go on to § 5, then § 6;
+- a decision nobody made is a stop (§ 9) with the question.
 
 **Choices that are not decisions on the need** (slicing, a technical choice nobody sees from
 outside and that is easy to reverse) are yours: the project's docs and decision records

@@ -8,7 +8,7 @@
     {
       "name": "feature",
       "source": "./plugins/feature",
-      "description": "Take a feature from options to a pull request: explore, grill, spec, tickets, ship-github-issue, implement, and project setup for unattended runs."
+      "description": "Take a feature from options to a pull request: explore, grill, spec, tickets, Linear tracking, ship-github-issue, implement, and project setup for unattended runs."
     },
     {
       "name": "checkpoint",

@@ -12,21 +12,20 @@ metadata:
 
 # Grill
 
-Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (the three
-places, nothing written to disk, reading the project, vocabulary, writing rules).
+Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (what each skill
+produces, nothing written to disk, reading the project, vocabulary, writing rules).
 
 One job: interview the user until you and they share one precise understanding of a need,
 complete enough that a spec can be written from it without the user in the room. This is
 the only skill in the chain that makes decisions; the next ones only record and slice them.
-It writes no file and publishes nothing: the conversation is its record.
+It writes no file: the conversation is its record. Saving it elsewhere belongs to whoever
+asked for the analysis.
 
-## Step 1 — Take in the need and the places
+## Step 1 — Take in the need
 
-Start from the user's argument or the conversation. If they point at an existing feature or
-ticket, read its body and comments. Note which of the three places they named (board,
-tracker, code); you will need them in the next steps, so settle any missing one now in a
-single short question. Restate the need in two sentences — who has the problem, what they
-cannot do today.
+Start from the user's argument or the conversation. If they point at an existing item or
+document, read its body and comments. Restate the need in two sentences — who has the
+problem, what they cannot do today.
 
 ## Step 2 — Gather the facts yourself
 

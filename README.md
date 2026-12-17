@@ -11,7 +11,7 @@ Every plugin ships as a single source shared by both tools — see
 
 | Plugin | Purpose |
 | --- | --- |
-| [feature](plugins/feature) | Take a feature from options to a pull request: explore, grill, spec, tickets, ship-github-issue, implement, project setup |
+| [feature](plugins/feature) | Take a feature from options to a pull request: explore, grill, spec, tickets, Linear tracking, ship-github-issue, implement, project setup |
 | [checkpoint](plugins/checkpoint) | Save in-progress work to a handoff document and resume it in another session |
 | [audit](plugins/audit) | Read a project and report on it: a handover sheet with its content, its git state and what comes next |
 | [doc](plugins/doc) | Scaffold and keep a project's documentation current, sized to the project |

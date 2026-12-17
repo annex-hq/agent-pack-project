@@ -104,6 +104,14 @@ for (const file of walk(featureSkills).filter((path) => path.endsWith(".md"))) {
   }
 }
 
+// feature layers: the planning files name no product; writing anywhere belongs to a tooling skill.
+const featureDir = join(root, "plugins", "feature");
+const planningDirs = ["explore", "grill", "to-spec", "to-tickets"].map((skill) => join(featureSkills, skill));
+for (const file of [...planningDirs, join(featureDir, "feature-planning")].flatMap(walk)) {
+  const product = readFileSync(file, "utf8").match(/\b(GitHub|GitLab|Jira|Linear)\b/);
+  if (product) fail("layers", `${rel(file)}: names "${product[1]}" in the planning layer`);
+}
+
 // Contracts: contracts/<name>.md is the source, every plugin that holds a copy holds it identical.
 const contractsDir = join(root, "contracts");
 const contractSources = existsSync(contractsDir)

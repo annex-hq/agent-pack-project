@@ -4,25 +4,78 @@ For whoever changes a skill of this plugin. No skill loads this file.
 
 ## Layers
 
-| Layer    | Skills                               | Deals with                                                                                            |
-| -------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Thinking | `grill`, `to-spec`, `to-tickets`     | The need and how to slice it. Publishes with the tool at hand.                                        |
-| Building | `implement`                          | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
-| Tooling  | `ship-github-issue` (GitHub)         | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
-| Tooling  | `linear-add`, `linear-work` (Linear) | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
+| Layer    | Skills                                      | Deals with                                                                                            |
+| -------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Thinking | `explore`, `grill`, `to-spec`, `to-tickets` | The need, its options and how to slice it. Names no tool, publishes nothing.                          |
+| Building | `implement`                                 | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
+| Tooling  | `ship-github-issue` (GitHub)                | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
+| Tooling  | `linear-add`, `linear-work` (Linear)        | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
 
-`explore` and `init-ship` stand apart from these layers. `init-ship` writes, in a target
-project, the `agent-setup.json` file and the commands it names, which whatever launches an
-unattended run executes.
+`init-ship` stands apart from these layers. It writes, in a target project, the
+`agent-setup.json` file and the commands it names, which whatever launches an unattended run
+executes.
+
+## Dependencies
+
+A solid arrow reads "follows the file of". A file that `ship-github-issue` reaches, directly
+or through `implement`, is part of unattended runs: a change to it changes what they do.
+
+```mermaid
+flowchart LR
+    subgraph tooling [Tooling]
+        LA[linear-add]
+        LW[linear-work]
+        SG[ship-github-issue]
+    end
+    subgraph thinking [Thinking]
+        GR[grill]
+        TS[to-spec]
+        TT[to-tickets]
+        EX[explore]
+    end
+    subgraph building [Building]
+        IM[implement]
+    end
+    subgraph shared [Shared files]
+        CONV[CONVENTIONS]
+        SL[slicing]
+        RV[REVIEW]
+        FT[feature-test-ticket]
+        LI[LINEAR]
+        HO[issue-handoff contract]
+    end
+
+    LA --> LI
+    LW --> LI
+    LW --> GR
+    LW --> TS
+    LW --> CONV
+    LW --> HO
+    SG --> IM
+    SG --> SL
+    SG --> RV
+    SG --> FT
+    SG --> HO
+    IM --> RV
+    GR --> CONV
+    TS --> CONV
+    TT --> CONV
+    TT --> SL
+    TT --> RV
+    TT --> FT
+    SL --> CONV
+    SL --> RV
+    RV --> SL
+```
 
 ## Rules
 
 1. **Dependencies go one way.** A tooling skill follows the files of the thinking and
-   building skills, never the reverse. Those do not name `ship-github-issue`:
-   [CONVENTIONS.md](feature-planning/CONVENTIONS.md) says when its command comes.
-2. **A tool is the business of the tooling layer.** Thinking and building skills hold no
-   `gh` command (`scripts/check.mjs` fails otherwise). They state the intent: "create each as
-   a child of the feature", "reference the ticket".
+   building skills, never the reverse: those do not call a tooling skill.
+2. **A tool is the business of the tooling layer.** A thinking skill ends on a result in the
+   conversation; what is done with it, and the approval to write it, belong to the skill or
+   person that asked. Planning files name no product and building skills hold no `gh` command
+   (`scripts/check.mjs` fails otherwise).
 3. **Building announces, tooling records.** `implement` states its events (ticket started,
    ticket merged, criterion verified, ticket blocked); the skill that runs it turns them into
    updates.

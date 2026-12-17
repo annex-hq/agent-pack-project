@@ -14,14 +14,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- `to-spec` completes a feature already on the board, with the brief extract it carries as part of the source, instead of creating a second one.
+- `grill`, `to-spec` and `to-tickets` publish nothing and name no tool: their result stays in the conversation. `linear-work` saves the spec itself.
+- `to-tickets` adds the feature-test ticket.
+- The plan review is run on the drafted tickets, before they are published.
+- The feature reviewer reads the result of the full check run instead of running the suite again. `implement` runs the checks again after a fix, and a ticket's tests at merge only if its code changed since their last run.
 - The issue handoff contract hands a feature over as a board item.
+
+### Removed
+
+- The `plan` skill: `grill`, `to-spec` and `to-tickets` are run one by one.
 
 ### Fixed
 
 - A ticket criterion states a result, not the way of working, and no prohibition stands in the way of the project's rules. The feature-test ticket allows the documentation and generated files those rules require, so it is no longer reported as a deviation for them.
 - The plan review fails, and blocks on, a criterion that only breaking a project rule can meet. The ticket review accepts the changes those rules require.
 - The state comment of `ship-github-issue` has a fixed text that says what it is for, that nothing is expected from the reader, and where the committed tickets are.
+- The feature-test ticket has a Tests section, as every ticket must: one case per scenario, the interfaces under test and where the tests go.
 
 ## [0.2.0] - 2026-12-16
 

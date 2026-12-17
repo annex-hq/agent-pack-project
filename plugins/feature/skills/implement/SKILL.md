@@ -76,9 +76,10 @@ needed, the options, your recommendation and what you expect from the person.
   commit**, following the project's commit conventions, with a reference to the ticket in
   its message when it has an identifier.
 - Merge it into the feature branch, one ticket at a time, keeping the history linear:
-  rebase the ticket branch on the feature branch, resolve conflicts, run the tests that
-  cover the ticket, and fast-forward when they pass: the ticket is merged. Then remove its
-  worktree and branch.
+  rebase the ticket branch on the feature branch, resolve conflicts, and fast-forward when
+  the tests that cover the ticket pass: the ticket is merged. Run them again only if the code
+  changed since their last run (commits brought in by the rebase, a conflict resolved, a fix
+  of yours); else that run stands. Then remove its worktree and branch.
 - When the review or the tests fail, send the ticket back once with the evidence, then fix
   it yourself. If it still fails, the ticket is blocked and nothing of it is merged.
 - The feature-test ticket changes no application code: only tests, and what the project's
@@ -108,17 +109,20 @@ needed, the options, your recommendation and what you expect from the person.
     installed, say). It is neither counted as verified nor reported as failed: it is listed
     with a comment saying what was done instead, for the caller to decide;
   - `unmet`: not met, or not provable.
-- Have a sub-agent that saw none of the implementation answer every item of the **feature review** of
-  [REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification as filtered in
-  § 1, the review sheet when the feature has one, and the feature branch; it changes
-  nothing. It returns a verdict (state and evidence) for each acceptance criterion, which you
-  transcribe rather than judge alone. Correct and review again only as that file says for agent reviews. A fix that
-  needs a decision is a blocker. Run the review yourself when the host cannot start a
+- Have a sub-agent that saw none of the implementation answer every item of the **feature
+  review** of [REVIEW.md](../../feature-planning/REVIEW.md). Give it the specification as
+  filtered in § 1, the review sheet when the feature has one, the feature branch, and the
+  commands of the first bullet with their result on it; it changes nothing. It returns a
+  verdict (state and evidence) for each acceptance criterion, which you transcribe rather
+  than judge alone. Correct and review again only as that file says for agent reviews. A fix
+  that needs a decision is a blocker. Run the review yourself when the host cannot start a
   sub-agent.
 - Once that review and its corrections are done, run the tests that call a model, once:
   independent cases in parallel, the tested agent and any judge on the model of this session. A criterion
   only they prove is checked on this run. Fix what fails and run the failed cases again,
   once. What still fails is reported like any failing test.
+- When a fix of this section changes the code, run the first bullet's commands again once
+  the fixes are done, and give any new reviewer that result.
 - While the branch has never been pushed, fold a fix into the commit of the ticket it
   belongs to. Once it has, add a new commit that references the ticket.
 

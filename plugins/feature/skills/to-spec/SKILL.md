@@ -2,9 +2,8 @@
 name: to-spec
 description: >-
   Synthesize what was decided (the grill conversation, or a pasted or linked source) into a
-  rich, complete feature spec and publish it as a feature on the feature board — no new
-  interview, only what was already decided. Use after grill, when the need is larger than a
-  single ticket and must later be split into tickets.
+  rich, complete feature spec, in the conversation — no new interview, only what was already
+  decided. It publishes nothing. Use after grill, to get the need written as one document.
 disable-model-invocation: true
 metadata:
   plugin: feature
@@ -12,11 +11,11 @@ metadata:
 
 # To spec
 
-Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (the three
-places, nothing written to disk, publishing and writing rules).
+Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (what each skill
+produces, nothing written to disk, writing rules).
 
-One job: turn what was decided into the complete document a fresh reader builds from, and
-publish it as a **feature** on the board. **Do not interview the user.** The spec records
+One job: turn what was decided into the complete document a fresh reader builds from, the
+**spec** of a feature. **Do not interview the user.** The spec records
 decisions; it is not where new ones are made. If it states something nobody decided, that
 is a defect.
 
@@ -29,8 +28,6 @@ conversation itself.
 
 If the understanding is not agreed, or an open question blocks a decision the spec needs,
 **stop**: list the blocking questions and recommend finishing `grill`. Do not fill the gap.
-If the need fits a single ticket, say so and recommend `to-tickets` directly; continue only
-if the user insists.
 
 ## Step 2 — Ground it in the project
 
@@ -40,7 +37,7 @@ ADRs — or names the one it reopens.
 
 ## Step 3 — Agree the test boundaries
 
-The one exchange this skill has with the user. A **seam** is the boundary at which the
+The one question this skill asks before drafting. A **seam** is the boundary at which the
 feature's behaviour is tested from outside (a public API, a command, a module interface, a
 UI route). Prefer existing seams to new ones and the highest one that can observe the
 behaviour; the ideal count is one. Present them as a short list — seam, what it observes,
@@ -60,22 +57,13 @@ tests: the tests are their documentation. Use **no file paths** (see Conventions
 module boundary), replace User stories with "Technical change — no user-facing stories" and
 put the weight on Implementation and Testing decisions.
 
-## Step 5 — Publish
+## Step 5 — Hand back
 
-1. Settle the board-side fields with the user in one line each: project, priority, blocking
-   features. Apply only what exists (see Conventions for labels).
-2. Search the board for overlapping features; show any hit.
-3. Show the full draft and the title — a real title, not a placeholder. Publish only on
-   explicit approval.
-4. When the source is a feature already on the board, update that item with the approved
-   spec: its brief extract stays the context of the need, and no second item is created.
-   Otherwise create the feature with the tool at hand for that board (see Conventions);
-   with none, hand the text over for pasting.
-5. Report the feature's link and tell the person to run the `to-tickets` skill **in
-   this same conversation**, so the spec never has to be fetched back (Handing over to the
-   next step, in the conventions). You cannot start it yourself.
+Show the full draft under its title — a real title, not a placeholder — and correct it until
+the person agrees. The skill ends there: it publishes nothing, creates and updates no item,
+and names no next step. What is done with the spec belongs to whoever asked for it.
 
-The published spec is a snapshot of what was known today. Lasting truths discovered during
+The spec is a snapshot of what was known today. Lasting truths discovered during
 implementation belong in a decision record or the project's docs, not in an edited spec.
 
 ## Spec template
