@@ -2,8 +2,8 @@
 name: to-tickets
 description: >-
   Break a feature spec (or the current conversation) into vertical-slice, self-contained
-  tickets that each leave the project green on their own, publish them to the ticket
-  tracker with their blocking links. Use after to-spec, or on a plan already settled.
+  tickets that each leave the project green on their own, with their blocking links, in the
+  conversation. It publishes nothing. Use after to-spec, or on a plan already settled.
 disable-model-invocation: true
 metadata:
   plugin: feature
@@ -11,9 +11,9 @@ metadata:
 
 # To tickets
 
-Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (the three
-places, nothing written to disk, publishing and writing rules). This skill is independent of
-any downstream system: it publishes tickets and their blocking links and applies no label.
+Conventions: [../../CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) — read it first (what each skill
+produces, nothing written to disk, writing rules). This skill is independent of any
+downstream system.
 
 One job: cut decided work into tickets a coding agent can pick up and finish alone, each
 declaring the tickets that **block** it. Like `to-spec`, this skill decides nothing: if
@@ -21,15 +21,18 @@ slicing needs a decision nobody made, stop and send the user back to `grill`.
 
 ## Step 1 — Gather the source
 
-In order of preference: the spec from this conversation; a feature the user points at (read
-its body and comments from the board); the **Settled so far** of `grill`; the conversation.
-Confirm the tracker, the board and the code location (see Conventions).
+In order of preference: the spec from this conversation; a feature or document the user
+points at (read its body and comments); the **Settled so far** of `grill`; the conversation.
 
 ## Step 2 — Slice
 
 Read [slicing.md](../../feature-planning/slicing.md) and follow its sections in order:
 **Explore the code**, **Draft vertical slices** and **Write each body as the agent's whole
 world**. The ticket bodies follow its **Ticket template**.
+
+With several tickets, unless the source's feature-test decision is a skip, add as last ticket
+the [feature-test ticket](../../feature-planning/feature-test-ticket.md), blocked by every
+other one.
 
 ## Step 3 — Review with the user
 
@@ -41,9 +44,9 @@ Present the breakdown as a numbered list in dependency order:
 ```
 
 Then ask: is the granularity right? Is every blocking edge real? Does every required
-build order appear as a block rather than a priority? Should any ticket be merged or split? Iterate until the user approves the list. Nothing is published before that.
+build order appear as a block rather than a priority? Should any ticket be merged or split? Iterate until the user approves the list.
 
-## Step 4 — Validate before publishing
+## Step 4 — Validate
 
 Run **Validate the tickets** and build **The review sheet**, both in
 [slicing.md](../../feature-planning/slicing.md).
@@ -53,33 +56,11 @@ Run the **plan review** of [REVIEW.md](../../feature-planning/REVIEW.md) over th
 reviewer of this review: they confirm or overrule each `fail`. Nothing moves on while an item
 is `fail`.
 
-## Step 5 — Publish the tickets
+## Step 5 — Hand back
 
-With the user's explicit approval of the exact content, create the tickets in dependency
-order, blockers first, so each can reference real numbers:
+Show the approved tickets in dependency order, each with its title, full body, blockers and
+priority if any, then the review sheet. Report the tickets with no blocker (the frontier) and
+which ticket carries each documentation update.
 
-- **Same system as the feature, native links available**: create each as a child of the
-  feature with its blockers, with the tool at hand. **Apply no label.**
-- **Feature on another system**: create the tickets in the tracker and, as the last line of
-  each body, the feature's URL as a plain reference.
-- Do not close or edit the feature or any existing item (the review sheet below is a new
-  comment, not an edit).
-
-- With the user's approval of its exact text, post the **review sheet** (the matrix, with
-  the published ticket numbers, then the checks of the ticket and feature reviews that the matrix feeds) as
-  **one comment on the feature**. The final reviewer reads it there. It is a comment, not
-  an instruction: it changes nothing about the work.
-
-Report each ticket's number, title and blockers, the tickets with no blocker (the frontier),
-and which ticket carries each documentation update. Then stop and ask for the validation of
-the list as it now stands on the tracker.
-
-## Step 6 — Hand over
-
-This skill ends here: the tickets stand on the tracker with their blocking links, and nothing
-tells any system to start. Report the frontier, then say which command to type next, in this
-same conversation (Handing over to the next step, in the conventions):
-
-- the tickets are built in an agent session → the command the conventions give for their
-  tracker;
-- anything else → say that no skill covers it, and leave the tickets as they are.
+The skill ends there: it publishes nothing, creates no ticket and names no next step. What is
+done with the tickets belongs to whoever asked for them.

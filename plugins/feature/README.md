@@ -90,8 +90,8 @@ a fresh worktree, adds the rule to the project's `AGENTS.md`, and commits nothin
 option that leaves a prior choice. It does not edit files. It does not run on its own.
 
 `grill`, `to-spec` and `to-tickets` turn an idea into a feature spec and self-contained
-tickets, one confirmed step at a time, and know nothing of any development system.
-Every skill here runs only when typed.
+tickets. They work with any development system: each result stays in the conversation, and
+they publish nothing. Every skill here runs only when typed.
 
 `implement` builds tickets from any source into a verified feature branch, one commit per
 ticket; it pushes nothing and updates no tracker. With several tickets it delegates the code

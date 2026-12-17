@@ -14,7 +14,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- `to-spec` completes a feature already on the board, with the brief extract it carries as part of the source, instead of creating a second one.
+- `grill`, `to-spec` and `to-tickets` publish nothing and name no tool: their result stays in the conversation. `linear-work` saves the spec itself.
+- `to-tickets` adds the feature-test ticket.
 - The issue handoff contract hands a feature over as a board item.
 
 ### Removed

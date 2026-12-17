@@ -4,25 +4,25 @@ For whoever changes a skill of this plugin. No skill loads this file.
 
 ## Layers
 
-| Layer    | Skills                               | Deals with                                                                                            |
-| -------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Thinking | `grill`, `to-spec`, `to-tickets`     | The need and how to slice it. Publishes with the tool at hand.                                        |
-| Building | `implement`                          | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
-| Tooling  | `ship-github-issue` (GitHub)         | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
-| Tooling  | `linear-add`, `linear-work` (Linear) | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
+| Layer    | Skills                                      | Deals with                                                                                            |
+| -------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Thinking | `explore`, `grill`, `to-spec`, `to-tickets` | The need, its options and how to slice it. Names no tool, publishes nothing.                          |
+| Building | `implement`                                 | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
+| Tooling  | `ship-github-issue` (GitHub)                | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
+| Tooling  | `linear-add`, `linear-work` (Linear)        | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
 
-`explore` and `init-ship` stand apart from these layers. `init-ship` writes, in a target
-project, the `agent-setup.json` file and the commands it names, which whatever launches an
-unattended run executes.
+`init-ship` stands apart from these layers. It writes, in a target project, the
+`agent-setup.json` file and the commands it names, which whatever launches an unattended run
+executes.
 
 ## Rules
 
 1. **Dependencies go one way.** A tooling skill follows the files of the thinking and
-   building skills, never the reverse. Those do not name `ship-github-issue`:
-   [CONVENTIONS.md](feature-planning/CONVENTIONS.md) says when its command comes.
-2. **A tool is the business of the tooling layer.** Thinking and building skills hold no
-   `gh` command (`scripts/check.mjs` fails otherwise). They state the intent: "create each as
-   a child of the feature", "reference the ticket".
+   building skills, never the reverse: those do not call a tooling skill.
+2. **A tool is the business of the tooling layer.** A thinking skill ends on a result in the
+   conversation; what is done with it, and the approval to write it, belong to the skill or
+   person that asked. Planning files name no product and building skills hold no `gh` command
+   (`scripts/check.mjs` fails otherwise).
 3. **Building announces, tooling records.** `implement` states its events (ticket started,
    ticket merged, criterion verified, ticket blocked); the skill that runs it turns them into
    updates.

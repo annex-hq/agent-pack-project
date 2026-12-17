@@ -13,13 +13,13 @@ metadata:
 # Work on a Linear feature
 
 Read [LINEAR.md](../../linear/LINEAR.md) and
-[CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) now. The three places are: feature
-board = the Linear project, ticket tracker and code = the repository the first file finds.
-State them; do not ask for them.
+[CONVENTIONS.md](../../feature-planning/CONVENTIONS.md) now. The board is the Linear project;
+the repository the first file finds holds the code and receives the issue. State both; do not
+ask for them.
 
 The analysis and the spec are written to run when a person asks for them, so each is run by
-reading its file and following it, not by calling it by name. What this file says about
-saving, statuses and the next step applies on top of theirs.
+reading its file and following it, not by calling it by name. Those files publish nothing:
+saving, statuses and the next step are this file's.
 
 ## 1. Pick the item
 
@@ -59,18 +59,18 @@ Then carry on with § 3, unless the person says to stop here.
 
 ## 3. Write the spec
 
-Read [to-spec](../to-spec/SKILL.md) and follow it, from the analysis record. In addition:
+Read [to-spec](../to-spec/SKILL.md) and follow it, from the analysis record. The agreement it
+asks for on the draft is also the approval to save it: when you show the draft, say that
+approving it saves it on the item **and opens the GitHub issue**, and that the person can ask
+to keep it in Linear only. With the draft, show any item of the project that overlaps it.
 
-- The item is the feature: update it, and create none. Its project, priority and blocking
-  links are the ones it has; do not ask about them.
-- Write the spec under the existing description, from its `## Problem` heading.
-- A need that fits a single ticket still gets its spec.
-- When you show the draft, say that approving it saves it on the item **and opens the GitHub
-  issue**, and that the person can ask to keep it in Linear only.
-- The closing line that sends the person to another skill does not apply.
+The item is the feature: complete it and create no second one, as the
+[issue handoff contract](../../contracts/issue-handoff.md) asks for a feature brief. Keep its
+title, project, priority and blocking links. Write the approved spec under the
+existing description, from its `## Problem` heading.
 
-Once it is published, set the item to `Specified`. If the person asked to keep it in Linear,
-go to § 5. Otherwise carry on with § 4.
+Then set the item to `Specified`. If the person asked to keep it in Linear, go to § 5.
+Otherwise carry on with § 4.
 
 ## 4. Open the GitHub issue
 
@@ -84,8 +84,6 @@ go to § 5. Otherwise carry on with § 4.
 4. Read it back. Link it on the item and set the item to `In Progress`.
 
 From then on the GitHub issue is the reference: a later change to the need is made there.
-The body must meet the [issue handoff contract](../../contracts/issue-handoff.md); what it
-asks and the spec does not settle is a gap to report, never one to fill.
 
 ## 5. End
 
