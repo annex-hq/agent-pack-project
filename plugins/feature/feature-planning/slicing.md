@@ -1,8 +1,8 @@
 # Slicing a feature into tickets
 
-Shared by `to-tickets` and `ship-github-issue`: how to cut decided work into tickets a coding agent can
-pick up and finish alone, each declaring the tickets that **block** it. A skill refers to a
-section below by its title.
+Shared by the skills that cut decided work into tickets a coding agent can pick up and
+finish alone, each declaring the tickets that **block** it. A skill refers to a section below
+by its title.
 
 ## Explore the code
 
