@@ -201,7 +201,7 @@ A plugin has no `commands/` directory. A skill is already a slash command
 (`/<plugin>:<skill>`), and Claude Code merged its custom commands into skills: a skill also
 carries supporting files, and a command named like a skill is ignored.
 
-- An entry point that runs several skills in order, such as `feature:plan` or `feature:ship-github-issue`, is a
+- An entry point that runs several skills in order, such as `feature:linear-work` or `feature:ship-github-issue`, is a
   skill that reads the other skills' files and follows them. A skill with
   `disable-model-invocation: true` cannot be called by name from another one: the call is
   blocked.

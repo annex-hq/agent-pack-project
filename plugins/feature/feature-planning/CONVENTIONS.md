@@ -40,9 +40,8 @@ and do not ask a question such as "shall we go on?" that they could not honour. 
 person answers yes anyway, repeat the command to type; do not call the skill, and do not
 carry out its workflow without it.
 
-Exception: when the `plan` skill runs the steps, it moves on by itself once the person
-has confirmed, and a step's closing line about the command to type does not apply. It does
-not apply under `ship-github-issue` either.
+Exception: under `ship-github-issue`, a step's closing line about the command to type does
+not apply.
 
 ## The three places
 

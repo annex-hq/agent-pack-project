@@ -83,17 +83,15 @@ a fresh worktree, adds the rule to the project's `AGENTS.md`, and commits nothin
 | [implement](skills/implement/SKILL.md)                 | The user invokes `/feature:implement <tickets>`                         |
 | [linear-add](skills/linear-add/SKILL.md)               | The user invokes `/feature:linear-add <idea>`                           |
 | [linear-work](skills/linear-work/SKILL.md)             | The user invokes `/feature:linear-work [item]`                          |
-| [plan](skills/plan/SKILL.md)                           | The user invokes `/feature:plan <idea>`                                 |
 | [to-spec](skills/to-spec/SKILL.md)                     | The user invokes `/feature:to-spec`                                     |
 | [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes `/feature:to-tickets`                                  |
 
 `explore` reads the repo, labels current choices as choices, and proposes at least one
 option that leaves a prior choice. It does not edit files. It does not run on its own.
-It is not part of `/feature:plan`.
 
 `grill`, `to-spec` and `to-tickets` turn an idea into a feature spec and self-contained
 tickets, one confirmed step at a time, and know nothing of any development system.
-`/feature:plan` chains them. Every skill here runs only when typed.
+Every skill here runs only when typed.
 
 `implement` builds tickets from any source into a verified feature branch, one commit per
 ticket; it pushes nothing and updates no tracker. With several tickets it delegates the code

@@ -17,6 +17,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `to-spec` completes a feature already on the board, with the brief extract it carries as part of the source, instead of creating a second one.
 - The issue handoff contract hands a feature over as a board item.
 
+### Removed
+
+- The `plan` skill: `grill`, `to-spec` and `to-tickets` are run one by one.
+
 ### Fixed
 
 - A ticket criterion states a result, not the way of working, and no prohibition stands in the way of the project's rules. The feature-test ticket allows the documentation and generated files those rules require, so it is no longer reported as a deviation for them.

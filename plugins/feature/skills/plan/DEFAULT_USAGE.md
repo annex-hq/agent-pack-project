@@ -1,1 +1,0 @@
-- **Feature planning.** If the `plan` skill is available, use it only when the user invokes the `plan` skill to take a feature idea through grill, spec and tickets, one confirmed step at a time. It builds nothing.
