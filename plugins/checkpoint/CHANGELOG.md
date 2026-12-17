@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- `handoff` and `resume` name each skill without a host-specific slash command.
+
 ## [0.1.1] - 2026-12-16
 
 ### Changed
