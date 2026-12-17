@@ -187,8 +187,20 @@ conversation. In git:
   comments.
 
 The **state comment** says where to resume a run cut at any point. Post it once on the
-feature, then edit it: the feature branch, the tickets merged into it and the command that
-resumes the run. Start it with `<!-- feature:state -->`. Push the branch before naming it.
+feature, then edit it. Push the branch before naming it. Its whole body, in these words:
+
+```markdown
+<!-- feature:state -->
+**Run state** — where to pick this work up if the run stops (nothing to do on your side).
+
+- Work branch: `<feature branch>`, created from `<base>`
+- Tickets committed on the work branch: <done> of <total> (#<n>, …). They reach `<base>` through the pull request.
+- To resume by hand: `<command> <issue URL> --base <base>`
+```
+
+`<command>` is what a person types in this host to run this skill. `<total>` counts the
+tickets, 1 when the feature is its own single ticket. With none committed yet, leave out the
+parentheses.
 
 Act on its events:
 
