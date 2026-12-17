@@ -11,16 +11,16 @@ compatible with Claude Code and Cursor.
 ## Running a skill
 
 On Claude Code a skill runs as `/feature:<skill>`; on Cursor it runs as `/<skill>`. The
-examples below use the Claude Code form.
+examples below name the skill; type it the way your host expects.
 
 ## From a ticket to a pull request
 
-1. Type `/feature:grill` and answer until the need is settled.
-2. Type `/feature:to-spec` and put the spec in a GitHub issue. The final record of `grill`
-   does as well.
+1. Run `grill` and answer until the need is settled.
+2. Run `to-spec` and put the spec in a GitHub issue. The final record of `grill` does as
+   well.
 3. Open a new session: the interview left in the context is read again at every request of
    the run.
-4. Type `/feature:ship-github-issue <issue url>`.
+4. Run `ship-github-issue` with the issue URL.
 5. Review and merge the pull request.
 
 `ship-github-issue` checks the access, the repository and the issue, drafts the tickets, has a fresh
@@ -39,10 +39,10 @@ permission mode that lets commands run without asking keeps the run unattended.
 For a project whose features live in Linear. Two commands, nothing to prepare in the
 repository:
 
-1. `/feature:linear-add <idea>` records the idea in the `Backlog`.
-2. `/feature:linear-work [item]` moves a feature forward from where it stands: the analysis
-   of `grill` (`Grilled`), the spec of `to-spec` (`Specified`), then a GitHub issue holding
-   that spec (`In Progress`). Without an item, it proposes the next one.
+1. `linear-add` with the idea records it in the `Backlog`.
+2. `linear-work` with an optional item moves a feature forward from where it stands: the
+   analysis of `grill` (`Grilled`), the spec of `to-spec` (`Specified`), then a GitHub issue
+   holding that spec (`In Progress`). Without an item, it proposes the next one.
 
 The analysis is saved on the item after each round, so the same command resumes it in a new
 session. Approving the spec also opens the GitHub issue, unless you ask to keep it in Linear.
@@ -54,9 +54,8 @@ connector and `gh`.
 
 ## Preparing a project for unattended runs
 
-Type `/feature:init-ship` once in a project where issues are built with nobody watching. It
-writes `agent-setup.json` at the root, naming two commands in whatever language the project
-uses:
+Run `init-ship` once in a project where issues are built with nobody watching. It writes
+`agent-setup.json` at the root, naming two commands in whatever language the project uses:
 
 ```json
 {
@@ -192,15 +191,15 @@ after the verification runs those checks again.
 
 | Skill                                                  | Use when                                                                |
 | ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| [explore](skills/explore/SKILL.md)                     | The user invokes `/feature:explore`                                     |
-| [grill](skills/grill/SKILL.md)                         | The user invokes `/feature:grill`                                       |
-| [init-ship](skills/init-ship/SKILL.md)                 | The user invokes `/feature:init-ship`                                   |
-| [ship-github-issue](skills/ship-github-issue/SKILL.md) | The user invokes `/feature:ship-github-issue <issue> [--base <branch>]` |
-| [implement](skills/implement/SKILL.md)                 | The user invokes `/feature:implement <tickets>`                         |
-| [linear-add](skills/linear-add/SKILL.md)               | The user invokes `/feature:linear-add <idea>`                           |
-| [linear-work](skills/linear-work/SKILL.md)             | The user invokes `/feature:linear-work [item]`                          |
-| [to-spec](skills/to-spec/SKILL.md)                     | The user invokes `/feature:to-spec`                                     |
-| [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes `/feature:to-tickets`                                  |
+| [explore](skills/explore/SKILL.md)                     | The user invokes the `explore` skill                                     |
+| [grill](skills/grill/SKILL.md)                         | The user invokes the `grill` skill                                       |
+| [init-ship](skills/init-ship/SKILL.md)                 | The user invokes the `init-ship` skill                                   |
+| [ship-github-issue](skills/ship-github-issue/SKILL.md) | The user invokes the `ship-github-issue` skill with an issue and optional base |
+| [implement](skills/implement/SKILL.md)                 | The user invokes the `implement` skill with the tickets                  |
+| [linear-add](skills/linear-add/SKILL.md)               | The user invokes the `linear-add` skill with an idea                     |
+| [linear-work](skills/linear-work/SKILL.md)             | The user invokes the `linear-work` skill with an optional item           |
+| [to-spec](skills/to-spec/SKILL.md)                     | The user invokes the `to-spec` skill                                     |
+| [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes the `to-tickets` skill                                  |
 
 `explore` reads the repo, labels current choices as choices, and proposes at least one
 option that leaves a prior choice. It does not edit files. It does not run on its own.
