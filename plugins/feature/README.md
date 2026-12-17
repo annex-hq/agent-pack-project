@@ -95,7 +95,7 @@ they publish nothing. Every skill here runs only when typed.
 
 `implement` builds tickets from any source into a verified feature branch, one commit per
 ticket; it pushes nothing and updates no tracker. With several tickets it delegates the code
-to sub-agents, reviews each diff and runs the ticket's tests before merging it. It chooses
+to sub-agents, reviews each diff and merges it once the ticket's tests pass. It chooses
 neither the model nor the effort of a sub-agent. The whole suite runs before the first
 ticket, to know what already fails, and again at the end, then a fresh agent reviews the
 assembled feature, the defects of its code included. Each review, of the plan or of the

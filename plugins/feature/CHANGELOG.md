@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `grill`, `to-spec` and `to-tickets` publish nothing and name no tool: their result stays in the conversation. `linear-work` saves the spec itself.
 - `to-tickets` adds the feature-test ticket.
 - The plan review is run on the drafted tickets, before they are published.
+- The feature reviewer reads the result of the full check run instead of running the suite again. `implement` runs the checks again after a fix, and a ticket's tests at merge only if its code changed since their last run.
 - The issue handoff contract hands a feature over as a board item.
 
 ### Removed

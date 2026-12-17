@@ -122,8 +122,9 @@ Run on the drafted tickets, before they are published and before any is built.
 4. **No scope creep** across the whole diff against the spec's Out of scope.
 5. **Documentation updates** are all written, and the index or entry each names exists.
 6. **Cross-feature regression.** The project's full check suite passes on the feature
-   branch, not only the per-ticket runs. In an agent review, tests calling a model are
-   apart: they run after.
+   branch, not only the per-ticket runs. *Evidence*: the commands and their result on the
+   reviewed commit. A reviewer given that result reads it and does not run the suite again.
+   In an agent review, tests calling a model are apart: they run after.
 7. **The feature body still describes what was built.** If the work diverged, say where.
 8. **The code holds no defect.** Reading the cumulative diff, and running what looks
    doubtful, no behaviour it adds or changes is wrong. *Evidence*: per defect, the input,
