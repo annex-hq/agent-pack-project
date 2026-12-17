@@ -11,10 +11,10 @@ Cursor.
 
 | Skill                                  | Use when                              |
 | -------------------------------------- | ------------------------------------- |
-| [project-framing](skills/project-framing/SKILL.md)     | The user invokes `/project:project-framing`   |
-| [project-decisions](skills/project-decisions/SKILL.md) | The user invokes `/project:project-decisions` |
-| [project-design](skills/project-design/SKILL.md)       | The user invokes `/project:project-design`    |
-| [project-backlog](skills/project-backlog/SKILL.md)     | The user invokes `/project:project-backlog`   |
+| [project-framing](skills/project-framing/SKILL.md)     | The user invokes the `project-framing` skill   |
+| [project-decisions](skills/project-decisions/SKILL.md) | The user invokes the `project-decisions` skill |
+| [project-design](skills/project-design/SKILL.md)       | The user invokes the `project-design` skill    |
+| [project-backlog](skills/project-backlog/SKILL.md)     | The user invokes the `project-backlog` skill   |
 
 Run them in this order:
 
