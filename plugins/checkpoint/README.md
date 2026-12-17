@@ -11,8 +11,8 @@ where the work lives.
 
 | Skill                              | Use when                               |
 | ---------------------------------- | -------------------------------------- |
-| [handoff](skills/handoff/SKILL.md) | The user invokes `/checkpoint:handoff` |
-| [resume](skills/resume/SKILL.md)   | The user invokes `/checkpoint:resume`  |
+| [handoff](skills/handoff/SKILL.md) | The user invokes the `handoff` skill |
+| [resume](skills/resume/SKILL.md)   | The user invokes the `resume` skill  |
 
 `handoff` writes the in-progress, uncommitted work of the session to
 `.agent/handoffs/` in the project, so another session can pick it up cold. `resume`
