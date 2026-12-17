@@ -1,1 +1,1 @@
-- **Project handover.** If the `project-status` skill is available, use it only when the user invokes `/audit:project-status` to get a handover sheet on a project: its content, its git and GitHub state and what comes next. It changes nothing but a fetch.
+- **Project handover.** If the `project-status` skill is available, use it only when the user invokes the `project-status` skill to get a handover sheet on a project: its content, its git and GitHub state and what comes next. It changes nothing but a fetch.
