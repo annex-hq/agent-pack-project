@@ -16,7 +16,8 @@ examples below use the Claude Code form.
 ## From a ticket to a pull request
 
 1. Type `/feature:grill` and answer until the need is settled.
-2. Put its final record in a GitHub issue.
+2. Type `/feature:to-spec` and put the spec in a GitHub issue. The final record of `grill`
+   does as well.
 3. Open a new session: the interview left in the context is read again at every request of
    the run.
 4. Type `/feature:ship-github-issue <issue url>`.
@@ -71,6 +72,121 @@ and how to fix it. Whatever launches the runs, which is not part of this plugin,
 before starting the agent; `ship-github-issue` and `implement` do not run it. They run `setup` in the
 worktrees they create, as the project's instructions say. The skill proves both commands in
 a fresh worktree, adds the rule to the project's `AGENTS.md`, and commits nothing.
+
+## Flows
+
+In the diagrams, 🧪 marks a step that runs or writes tests and 🔍 a review by an agent that
+saw none of the work it reviews.
+
+### With features tracked in Linear
+
+Each arrow is a command you type, except the last one. The labels of the boxes are the
+statuses of the Linear item.
+
+```mermaid
+flowchart TD
+    idea([Idea]) -->|linear-add| backlog[Backlog]
+    backlog -->|"linear-work: analysis"| grilled[Grilled]
+    grilled -->|"linear-work: spec"| specified[Specified]
+    specified -->|"linear-work: GitHub issue"| progress[In Progress]
+    progress -->|ship-github-issue| pr([Pull request])
+    pr -.->|"in production, seen by the next Linear command"| done[Done]
+```
+
+`linear-work` goes on from one step to the next in the same run; you can stop it after the
+analysis, or keep the spec in Linear without opening the issue.
+
+### Without Linear
+
+You run each step. `grill`, `to-spec` and `to-tickets` write nothing anywhere: their result
+stays in the conversation, and you put the spec in a GitHub issue yourself.
+
+```mermaid
+flowchart TD
+    need([Need]) --> grill[grill]
+    grill --> spec[to-spec]
+    spec -->|"you put the spec in a GitHub issue"| issue[GitHub issue]
+    grill -.->|"or the analysis record as it is"| issue
+    issue --> ship[ship-github-issue]
+    ship --> pr([Pull request])
+    spec -.->|"without GitHub"| tickets[to-tickets]
+    tickets --> impl[implement]
+    impl --> branch([Verified local branch])
+```
+
+### `linear-work`
+
+It starts from the status of the item, so the same command resumes where the work stopped.
+
+```mermaid
+flowchart TD
+    start["Pick the item, bring Done up to date"] --> status{"Status of the item"}
+    status -->|Backlog| grill["Interview, following grill; record saved on the item after each round"]
+    grill -->|"you confirm the record"| grilled["Grilled"]
+    status -->|Grilled| draft
+    grilled --> draft["Draft the spec, following to-spec"]
+    draft -->|"you approve it"| specified["Saved on the item: Specified"]
+    status -->|Specified| ready
+    specified --> ready{"Open the issue now?"}
+    ready -->|"kept in Linear, or blocked by another item"| stop([End, stays Specified])
+    ready -->|yes| issue["Create or reuse the GitHub issue: In Progress"]
+    status -->|"In Progress or Done"| link([Give the issue link])
+```
+
+### `ship-github-issue`
+
+No confirmation is asked. A stop puts the question in a comment on the issue, and the same
+command resumes the run.
+
+```mermaid
+flowchart TD
+    read["Check access, read the issue and the state left by an earlier run"] --> complete{"Every decision on the need made?"}
+    complete -->|no| stop([Stop: question on the issue])
+    complete -->|yes| cut{"Several tickets to draft?"}
+    cut -->|yes| draft["🧪 Draft the tickets, each with its test cases"]
+    draft --> ftt["🧪 Add the feature-test ticket, unless skipped"]
+    ftt --> review["🔍 Plan review"]
+    review --> publish["Publish plan, sub-issues and review sheet"]
+    publish --> build
+    cut -->|"single ticket, or sub-issues already there"| build["🧪 🔍 Build, following implement"]
+    build --> deliver["Push, tick the criteria, open the pull request"]
+    deliver --> ci{"🧪 CI"}
+    ci -->|green| done([End])
+    ci -->|"still red after two fixes"| draftpr([Draft pull request, blocker reported])
+```
+
+The state comment and the statuses are kept up to date as the build goes.
+
+### `implement`
+
+```mermaid
+flowchart TD
+    read["Read the tickets, order them, resume earlier work"] --> base["🧪 Whole suite first: note what already fails"]
+    base --> code["🧪 Code and test one ticket"]
+    code --> diff{"Diff meets the criteria?"}
+    diff -->|"no: send back once, then fix"| code
+    diff -->|yes| merge["🧪 Commit, rebase, merge when its tests pass"]
+    merge -->|"next ticket"| code
+    merge --> ftt["🧪 Feature-test ticket, when there is one"]
+    ftt --> verify["🧪 Tests, lint, type check, build"]
+    verify --> review["🔍 Feature review, then fixes"]
+    review --> model["🧪 Tests that call a model, once"]
+    model --> result([Verdict per criterion, nothing pushed])
+```
+
+A ticket that still fails is blocked, along with the tickets that depend on it. A fix made
+after the verification runs those checks again.
+
+### The other skills
+
+| Skill        | Takes                              | Leaves                                                       |
+| ------------ | ---------------------------------- | ------------------------------------------------------------ |
+| `explore`    | One precise problem                | Two or three options, in the conversation                    |
+| `grill`      | A fuzzy need                       | An agreed analysis record, in the conversation               |
+| `to-spec`    | What was decided                   | A spec, in the conversation                                  |
+| `to-tickets` | A spec or a settled plan           | Reviewed tickets and their review sheet, in the conversation |
+| `linear-add` | An idea                            | One item in the Linear backlog                               |
+| `init-ship`  | A project, once                    | `agent-setup.json` and its two commands, proved, uncommitted |
 
 ## Skills
 

@@ -15,6 +15,59 @@ For whoever changes a skill of this plugin. No skill loads this file.
 `agent-setup.json` file and the commands it names, which whatever launches an unattended run
 executes.
 
+## Dependencies
+
+A solid arrow reads "follows the file of". A file that `ship-github-issue` reaches, directly
+or through `implement`, is part of unattended runs: a change to it changes what they do.
+
+```mermaid
+flowchart LR
+    subgraph tooling [Tooling]
+        LA[linear-add]
+        LW[linear-work]
+        SG[ship-github-issue]
+    end
+    subgraph thinking [Thinking]
+        GR[grill]
+        TS[to-spec]
+        TT[to-tickets]
+        EX[explore]
+    end
+    subgraph building [Building]
+        IM[implement]
+    end
+    subgraph shared [Shared files]
+        CONV[CONVENTIONS]
+        SL[slicing]
+        RV[REVIEW]
+        FT[feature-test-ticket]
+        LI[LINEAR]
+        HO[issue-handoff contract]
+    end
+
+    LA --> LI
+    LW --> LI
+    LW --> GR
+    LW --> TS
+    LW --> CONV
+    LW --> HO
+    SG --> IM
+    SG --> SL
+    SG --> RV
+    SG --> FT
+    SG --> HO
+    IM --> RV
+    GR --> CONV
+    TS --> CONV
+    TT --> CONV
+    TT --> SL
+    TT --> RV
+    TT --> FT
+    SL --> CONV
+    SL --> RV
+    RV --> SL
+```
+
 ## Rules
 
 1. **Dependencies go one way.** A tooling skill follows the files of the thinking and
