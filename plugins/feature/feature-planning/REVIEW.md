@@ -6,16 +6,17 @@ every item is a yes/no question, names the **evidence** that answers it, and say
 "no" triggers. Nothing here asks the reviewer to "use
 judgement" without saying on what.
 
-The plugin runs the plan review (it plans). `implement` has the feature review run by a fresh agent on the
-finished feature branch, and reviews each ticket against its criteria. The plugin prepares
-the inputs of the ticket and feature reviews so the reviewer has everything at hand: criteria that can fail in
-the tickets, and a review sheet on the feature.
+The plugin runs the plan review (it plans). `review-ticket` and `review-feature` run those
+lists, each as a fresh agent that changes no code. `implement` builds and verifies; it does
+not run those lists. The plugin prepares the inputs of the ticket and feature reviews so
+the reviewer has everything at hand: criteria that can fail in the tickets, and a review
+sheet on the feature.
 
-| Review         | When                                                | Reviewer sees                                           | Run by                                                    |
-| -------------- | --------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| **Plan**        | Before the tickets are published                    | Spec, drafted tickets, review sheet                     | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
-| **Ticket**      | Each ticket's pull request, into the feature branch | The ticket body, the diff, the check results            | whoever reviews the ticket                                |
-| **Feature**     | The finished feature, before it merges              | The feature body, the review sheet, the cumulative diff | whoever reviews the feature, or `implement`               |
+| Review      | When                                        | Reviewer sees                                           | Run by                                                                 |
+| ----------- | ------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Plan**    | Before the tickets are published            | Spec, drafted tickets, review sheet                     | the person, with `to-tickets`; a fresh agent, with `ship-github-issue` |
+| **Ticket**  | Each ticket's commit, on the feature branch | The ticket body, the diff, the check results            | whoever reviews the ticket, or `review-ticket`                         |
+| **Feature** | The finished feature, before it merges      | The feature body, the review sheet, the cumulative diff | whoever reviews the feature, or `review-feature`                       |
 
 ## How to report
 
@@ -26,7 +27,7 @@ skipped. A reviewer that is an agent returns the same table.
 
 ## Agent reviews
 
-When `ship-github-issue` or `implement` has an agent run the plan review or the feature review:
+When `ship-github-issue`, `review-ticket` or `review-feature` has an agent run a review:
 
 - A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
   ticket carries, a criterion that only breaking a project rule can meet, a test no correct

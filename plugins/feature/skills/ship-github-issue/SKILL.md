@@ -28,8 +28,8 @@ for them: follow their files, do not call them by name.
 
 For this run: creating the tickets as sub-issues with their blocking links, editing the
 tickets and comments this skill published, posting the comments described here, updating
-the issues in scope, everything `implement` authorizes, pushing the feature branch and
-opening its pull request. It approves nothing else: no label, no closing by hand, no change
+the issues in scope, everything `implement` authorizes, following the `review-feature` skill,
+pushing the feature branch and opening its pull request. It approves nothing else: no label, no closing by hand, no change
 to the feature's title or text beyond ticking criteria, no merge of the pull request, no
 commit or push to the default or base branch, no force-push, no new project or field.
 
@@ -42,14 +42,14 @@ command or a tool call of its own, and a missing one never stops the run.
 **Steps.** Put the marker in the text of your reply when its step starts, and again each
 time that step starts again:
 
-| Marker                                                                          | When                                                                       |
-| ------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Marker                                                                                         | When                                                                       |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | `[telemetry step=preflight emitter=feature:ship-github-issue version=0.2.0 issue=<issue URL>]` | First, before § 1. Leave `issue` out if the invocation gives only a number |
-| `[telemetry step=planning]`                                                     | Work on the tickets: § 3 to § 5, a revision included                       |
-| `[telemetry step=build]`                                                        | § 6, and any later change to the code                                      |
-| `[telemetry step=verification]`                                                 | The checks of the assembled feature, once its last ticket is merged        |
-| `[telemetry step=delivery]`                                                     | § 7                                                                        |
-| `[telemetry step=end]`                                                          | In the final reply, a stop included                                        |
+| `[telemetry step=planning]`                                                                    | Work on the tickets: § 3 to § 5, a revision included                       |
+| `[telemetry step=build]`                                                                       | § 6, and any later change to the code                                      |
+| `[telemetry step=verification]`                                                                | The checks of the assembled feature, once its last ticket is merged        |
+| `[telemetry step=delivery]`                                                                    | § 7                                                                        |
+| `[telemetry step=end]`                                                                         | In the final reply, a stop included                                        |
 
 **Sub-agents.** The first line of the brief of every sub-agent of the run, whichever file
 has you start it, and of every follow-up sent to it, is
@@ -175,9 +175,21 @@ one. Write each in the ticket it affects as "Decided by default".
 ## 6. Build
 
 Follow [implement](../implement/SKILL.md) from its § 1 to its § 4, on the feature and its
-tickets as filtered in § 2. This run is the invocation it asks for. From here GitHub is the
-specification: read the issues again rather than relying on what drafting left in the
-conversation. In git:
+tickets as filtered in § 2. This run is the invocation it asks for. Then follow
+[review-feature](../review-feature/SKILL.md) for the **feature review** of
+[REVIEW.md](../../feature-planning/REVIEW.md): a reviewer that saw none of the coding, with
+the specification as filtered in § 2, the review sheet, the feature branch, and the check
+results `implement` produced. It changes nothing. Correct blocking fails and invoke that
+review again only as **Agent reviews** in REVIEW.md says. A fix that needs a decision is a
+blocker. Once the feature review and its corrections are done, run the tests that call a
+model, once: independent cases in parallel, the tested agent and any judge on the model of
+this session. A criterion only they prove is checked on this run. Fix what fails and run
+the failed cases again, once. What still fails is reported like any failing test. When a
+fix here changes the code, run the project's tests, lint, type check and build again once,
+and give any new reviewer that result.
+
+From here GitHub is the specification: read the issues again rather than relying on what
+drafting left in the conversation. In git:
 
 - a ticket's commit carries `Refs #<ticket>`;
 - earlier work also shows in the state comment, the pull request, ticked criteria and blocker

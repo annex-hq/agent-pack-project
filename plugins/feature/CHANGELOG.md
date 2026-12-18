@@ -8,12 +8,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `review-ticket` and `review-feature` run those lists of REVIEW.md as a fresh reviewer
+  that changes no code. `implement` no longer runs them. `ship-github-issue` follows
+  `implement` then `review-feature`, then the tests that call a model.
 - `linear-add` records an idea in the backlog of a Linear project.
 - `linear-work` takes a Linear feature from its need analysis to its spec and its GitHub issue,
   saving results and statuses in Linear, and resumes where the item stands.
 
 ### Changed
 
+- `implement` stops after the verified branch and the criterion list. It does not start a
+  reviewer and does not run tests that call a model; `ship-github-issue` runs those after
+  the feature review.
 - The README names skills without a host-specific slash command; it still says how Claude Code and Cursor each type them.
 - `grill`, `to-spec` and `to-tickets` publish nothing and name no tool: their result stays in the conversation. `linear-work` saves the spec itself.
 - `to-tickets` adds the feature-test ticket.

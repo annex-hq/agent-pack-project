@@ -1,0 +1,1 @@
+- **Feature review.** If the `review-feature` skill is available, follow it when asked to review a finished feature branch against the feature list of the feature plugin's review file, as a reviewer that changes no code.
