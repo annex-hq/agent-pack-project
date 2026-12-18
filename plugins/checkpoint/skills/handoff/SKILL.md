@@ -3,8 +3,8 @@ name: handoff
 description: >-
   Capture the current session's in-progress, uncommitted work into a handoff document so
   it can be resumed later — in a new session, a different worktree, or by a different
-  agent entirely. Use only when the user invokes /checkpoint:handoff or /handoff, to pause,
-  hand off, or save progress before stopping or switching task.
+  agent entirely. Use only when the user invokes the `handoff` skill, to pause, hand off, or
+  save progress before stopping or switching task.
 disable-model-invocation: true
 metadata:
   plugin: checkpoint

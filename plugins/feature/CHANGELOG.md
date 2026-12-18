@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The README names skills without a host-specific slash command; it still says how Claude Code and Cursor each type them.
 - `grill`, `to-spec` and `to-tickets` publish nothing and name no tool: their result stays in the conversation. `linear-work` saves the spec itself.
 - `to-tickets` adds the feature-test ticket.
 - The plan review is run on the drafted tickets, before they are published.

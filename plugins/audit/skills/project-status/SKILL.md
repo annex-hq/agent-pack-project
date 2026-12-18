@@ -4,7 +4,7 @@ description: >-
   Produce a handover sheet on the current project: what it is, its local and remote git
   state, open pull requests and issues, and what probably comes next, with each line tagged
   fact, inference or hypothesis. Read-only apart from a fetch. Use only when the user invokes
-  /audit:project-status, to pick up a project they do not know.
+  the `project-status` skill, to pick up a project they do not know.
 disable-model-invocation: true
 metadata:
   plugin: audit

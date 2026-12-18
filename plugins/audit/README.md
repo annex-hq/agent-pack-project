@@ -10,7 +10,7 @@ Read a project you do not know and report on it. Nothing is changed in the proje
 
 | Skill                                            | Use when                                                            |
 | ------------------------------------------------ | ------------------------------------------------------------------- |
-| [project-status](skills/project-status/SKILL.md) | The user invokes `/audit:project-status`                            |
+| [project-status](skills/project-status/SKILL.md) | The user invokes the `project-status` skill                         |
 
 `project-status` writes a handover sheet readable in three minutes: what the project is, its
 git and GitHub state, and what probably comes next. Every line is tagged fact, inference or

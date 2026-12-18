@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The plugin README names each skill without a host-specific slash command.
 - The preparation documents live in a document place and each feature is one item on a feature board, both named by the user (a tracker project such as Linear works for both), instead of a directory of files next to the code repository.
 - `project-backlog` creates one feature item per feature on the feature board, carrying its brief, instead of one brief file.
 - `project-design` embeds images in its design documents.
