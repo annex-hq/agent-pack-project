@@ -4,12 +4,14 @@ For whoever changes a skill of this plugin. No skill loads this file.
 
 ## Layers
 
-| Layer    | Skills                                      | Deals with                                                                                            |
-| -------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Thinking | `explore`, `grill`, `to-spec`, `to-tickets` | The need, its options and how to slice it. Names no tool, publishes nothing.                          |
-| Building | `implement`                                 | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker.                  |
-| Tooling  | `ship-github-issue` (GitHub)                | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers. |
-| Tooling  | `linear-add`, `linear-work` (Linear)        | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                               |
+| Layer    | Skills                                      | Deals with                                                                                                        |
+| -------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Thinking | `explore`, `grill`, `to-spec`, `to-tickets` | The need, its options and how to slice it. Names no tool, publishes nothing.                                      |
+| Building | `implement`                                 | Code and git: tickets in, verified branch out. Pushes nothing, writes to no tracker. No ticket or feature review. |
+| Building | `review-ticket`                             | Ticket review (REVIEW.md). Changes no code.                                                                       |
+| Building | `review-feature`                            | Feature review (REVIEW.md). Changes no code.                                                                      |
+| Tooling  | `ship-github-issue` (GitHub)                | Issues, trusted authors, sub-issues, statuses, comments, pull request, CI, resume, telemetry markers.             |
+| Tooling  | `linear-add`, `linear-work` (Linear)        | Items, analysis comment, statuses, and the GitHub issue a spec becomes.                                           |
 
 `init-ship` stands apart from these layers. It writes, in a target project, the
 `agent-setup.json` file and the commands it names, which whatever launches an unattended run
@@ -35,6 +37,8 @@ flowchart LR
     end
     subgraph building [Building]
         IM[implement]
+        RT[review-ticket]
+        RF[review-feature]
     end
     subgraph shared [Shared files]
         CONV[CONVENTIONS]
@@ -52,11 +56,14 @@ flowchart LR
     LW --> CONV
     LW --> HO
     SG --> IM
+    SG --> RF
     SG --> SL
     SG --> RV
     SG --> FT
     SG --> HO
     IM --> RV
+    RT --> RV
+    RF --> RV
     GR --> CONV
     TS --> CONV
     TT --> CONV

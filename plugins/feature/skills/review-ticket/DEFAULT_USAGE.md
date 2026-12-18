@@ -1,0 +1,1 @@
+- **Ticket review.** If the `review-ticket` skill is available, follow it when asked to review one ticket's commit against the ticket list of the feature plugin's review file, as a reviewer that changes no code.

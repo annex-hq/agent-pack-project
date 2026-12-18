@@ -25,7 +25,7 @@ examples below name the skill; type it the way your host expects.
 
 `ship-github-issue` checks the access, the repository and the issue, drafts the tickets, has a fresh
 agent review the plan, publishes them as sub-issues, builds them by following `implement`,
-and opens one pull request. It cuts a need into several tickets only for results delivered
+runs the feature review by following `review-feature`, and opens one pull request. It cuts a need into several tickets only for results delivered
 separately, a shared structure or a part too big for one run: a single ticket is built with
 no sub-issue and no plan review. An issue that has sub-issues, or already is a ticket with
 checkable acceptance criteria, is built as it is. It asks no confirmation. It stops on a
@@ -110,7 +110,9 @@ flowchart TD
     ship --> pr([Pull request])
     spec -.->|"without GitHub"| tickets[to-tickets]
     tickets --> impl[implement]
-    impl --> branch([Verified local branch])
+    impl --> rt[review-ticket]
+    rt --> rf[review-feature]
+    rf --> branch([Verified local branch])
 ```
 
 ### `linear-work`
@@ -147,8 +149,9 @@ flowchart TD
     ftt --> review["🔍 Plan review"]
     review --> publish["Publish plan, sub-issues and review sheet"]
     publish --> build
-    cut -->|"single ticket, or sub-issues already there"| build["🧪 🔍 Build, following implement"]
-    build --> deliver["Push, tick the criteria, open the pull request"]
+    cut -->|"single ticket, or sub-issues already there"| build["🧪 Build, following implement"]
+    build --> featrev["🔍 Feature review, following review-feature"]
+    featrev --> deliver["Push, tick the criteria, open the pull request"]
     deliver --> ci{"🧪 CI"}
     ci -->|green| done([End])
     ci -->|"still red after two fixes"| draftpr([Draft pull request, blocker reported])
@@ -168,38 +171,53 @@ flowchart TD
     merge -->|"next ticket"| code
     merge --> ftt["🧪 Feature-test ticket, when there is one"]
     ftt --> verify["🧪 Tests, lint, type check, build"]
-    verify --> review["🔍 Feature review, then fixes"]
-    review --> model["🧪 Tests that call a model, once"]
-    model --> result([Verdict per criterion, nothing pushed])
+    verify --> result([Verdict per criterion, nothing pushed; caller runs review-ticket / review-feature])
 ```
 
 A ticket that still fails is blocked, along with the tickets that depend on it. A fix made
-after the verification runs those checks again.
+after the verification runs those checks again. The ticket review and the feature review
+are `review-ticket` and `review-feature`, not this one.
+
+### `review-ticket` and `review-feature`
+
+```mermaid
+flowchart TD
+    tlist["review-ticket: ticket list of REVIEW.md"] --> table["Every item: pass / fail / n/a"]
+    flist["review-feature: feature list of REVIEW.md"] --> table
+    table --> out([Table and blocking fails; no code change])
+```
+
+The caller fixes blocking fails, then runs the same skill again on those corrections when
+the agent-review rules say to.
 
 ### The other skills
 
-| Skill        | Takes                              | Leaves                                                       |
-| ------------ | ---------------------------------- | ------------------------------------------------------------ |
-| `explore`    | One precise problem                | Two or three options, in the conversation                    |
-| `grill`      | A fuzzy need                       | An agreed analysis record, in the conversation               |
-| `to-spec`    | What was decided                   | A spec, in the conversation                                  |
-| `to-tickets` | A spec or a settled plan           | Reviewed tickets and their review sheet, in the conversation |
-| `linear-add` | An idea                            | One item in the Linear backlog                               |
-| `init-ship`  | A project, once                    | `agent-setup.json` and its two commands, proved, uncommitted |
+| Skill            | Takes                       | Leaves                                                       |
+| ---------------- | --------------------------- | ------------------------------------------------------------ |
+| `explore`        | One precise problem         | Two or three options, in the conversation                    |
+| `grill`          | A fuzzy need                | An agreed analysis record, in the conversation               |
+| `to-spec`        | What was decided            | A spec, in the conversation                                  |
+| `to-tickets`     | A spec or a settled plan    | Reviewed tickets and their review sheet, in the conversation |
+| `review-ticket`  | One ticket's commit         | The ticket list of REVIEW.md, no code change                 |
+| `review-feature` | The finished feature branch | The feature list of REVIEW.md, no code change                |
+| `linear-add`     | An idea                     | One item in the Linear backlog                               |
+| `init-ship`      | A project, once             | `agent-setup.json` and its two commands, proved, uncommitted |
 
 ## Skills
 
-| Skill                                                  | Use when                                                                |
-| ------------------------------------------------------ | ----------------------------------------------------------------------- |
-| [explore](skills/explore/SKILL.md)                     | The user invokes the `explore` skill                                     |
-| [grill](skills/grill/SKILL.md)                         | The user invokes the `grill` skill                                       |
-| [init-ship](skills/init-ship/SKILL.md)                 | The user invokes the `init-ship` skill                                   |
+| Skill                                                  | Use when                                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| [explore](skills/explore/SKILL.md)                     | The user invokes the `explore` skill                                           |
+| [grill](skills/grill/SKILL.md)                         | The user invokes the `grill` skill                                             |
+| [init-ship](skills/init-ship/SKILL.md)                 | The user invokes the `init-ship` skill                                         |
 | [ship-github-issue](skills/ship-github-issue/SKILL.md) | The user invokes the `ship-github-issue` skill with an issue and optional base |
-| [implement](skills/implement/SKILL.md)                 | The user invokes the `implement` skill with the tickets                  |
-| [linear-add](skills/linear-add/SKILL.md)               | The user invokes the `linear-add` skill with an idea                     |
-| [linear-work](skills/linear-work/SKILL.md)             | The user invokes the `linear-work` skill with an optional item           |
-| [to-spec](skills/to-spec/SKILL.md)                     | The user invokes the `to-spec` skill                                     |
-| [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes the `to-tickets` skill                                  |
+| [implement](skills/implement/SKILL.md)                 | The user invokes the `implement` skill with the tickets                        |
+| [review-ticket](skills/review-ticket/SKILL.md)         | The user invokes the `review-ticket` skill for a ticket commit                 |
+| [review-feature](skills/review-feature/SKILL.md)       | The user invokes the `review-feature` skill for the finished feature           |
+| [linear-add](skills/linear-add/SKILL.md)               | The user invokes the `linear-add` skill with an idea                           |
+| [linear-work](skills/linear-work/SKILL.md)             | The user invokes the `linear-work` skill with an optional item                 |
+| [to-spec](skills/to-spec/SKILL.md)                     | The user invokes the `to-spec` skill                                           |
+| [to-tickets](skills/to-tickets/SKILL.md)               | The user invokes the `to-tickets` skill                                        |
 
 `explore` reads the repo, labels current choices as choices, and proposes at least one
 option that leaves a prior choice. It does not edit files. It does not run on its own.
@@ -209,17 +227,22 @@ tickets. They work with any development system: each result stays in the convers
 they publish nothing. Every skill here runs only when typed.
 
 `implement` builds tickets from any source into a verified feature branch, one commit per
-ticket; it pushes nothing and updates no tracker. With several tickets it delegates the code
-to sub-agents, reviews each diff and merges it once the ticket's tests pass. It chooses
-neither the model nor the effort of a sub-agent. The whole suite runs before the first
-ticket, to know what already fails, and again at the end, then a fresh agent reviews the
-assembled feature, the defects of its code included. Each review, of the plan or of the
-feature, is one full pass and at most one on the corrections, and only a defect that would
-make the build wrong blocks. Tests that call a model run once, after the last correction, on
-the session's model, with one more run of the failed cases. It never weakens or skips a test
-to get it to pass. Its result lists every acceptance criterion with its state (`verified`,
-`deviation` or `unmet`) and its evidence. Its worktrees outlast the session. Run again, it resumes the earlier
-work.
+ticket; it pushes nothing, updates no tracker, and does not run the ticket or feature
+review. With several tickets it delegates the code to sub-agents, checks each diff against
+the criteria and merges it once the ticket's tests pass. It chooses neither the model nor
+the effort of a sub-agent. The whole suite runs before the first ticket, to know what
+already fails, and again at the end. It never weakens or skips a test to get it to pass.
+Its result lists every acceptance criterion with its state (`verified`, `deviation` or
+`unmet`) and its evidence. Its worktrees outlast the session. Run again, it resumes the
+earlier work.
+
+`review-ticket` and `review-feature` are fresh readers that saw none of the coding. Each
+answers every item of its list in [REVIEW.md](feature-planning/REVIEW.md), changes no code,
+and returns the table. Each review is one full pass and at most one on the corrections, and
+only a defect that would make the build wrong blocks. `ship-github-issue` runs
+`review-feature` after `implement`, then the tests that call a model once, after the last
+correction, on the session's model, with one more run of the failed cases. A person who
+builds without `ship-github-issue` runs `review-ticket` per ticket, then `review-feature`.
 
 On GitHub, `ship-github-issue` adds what surrounds the build. It creates the feature's worktree before it
 reads the code, so the branch and uncommitted work of the checkout it is typed in do not
