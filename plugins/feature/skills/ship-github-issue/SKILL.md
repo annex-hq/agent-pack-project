@@ -211,6 +211,9 @@ feature, then edit it. Push the branch before naming it. Its whole body, in thes
 tickets, 1 when the feature is its own single ticket. With none committed yet, leave out the
 parentheses.
 
+Once a blocker is answered, running the same command again resumes the run from this comment.
+That fact belongs here and in the reply, never in a blocker comment (§ 9).
+
 Act on its events:
 
 | Event                                    | Update on GitHub                                                   |
@@ -264,8 +267,9 @@ contradiction with an accepted decision record that the issue does not reopen, a
 finding whose fix needs a decision, or a blocker of the build or the delivery.
 
 Except for the preflight, put it as one comment on the feature (§ 8), so that it can be
-answered there, and give the same question in your reply. Once it is answered, the same
-command resumes the run.
+answered there, and give the same question in your reply. The comment holds the blocker, the
+question, your recommendation and what you expect from the reader (an answer in a comment).
+It never says how the run is restarted: who restarts it depends on how the skill was launched.
 
 ## 10. Final reply
 
