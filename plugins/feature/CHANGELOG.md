@@ -37,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The plan review fails, and blocks on, a criterion that only breaking a project rule can meet. The ticket review accepts the changes those rules require.
 - The state comment of `ship-github-issue` has a fixed text that says what it is for, that nothing is expected from the reader, and where the committed tickets are.
 - The feature-test ticket has a Tests section, as every ticket must: one case per scenario, the interfaces under test and where the tests go.
+- The comment `ship-github-issue` posts when it stops on a decision no longer tells the reader to run the same command again. It holds the blocker, the question, the recommendation and what is expected from the reader.
 
 ## [0.2.0] - 2026-12-16
 
