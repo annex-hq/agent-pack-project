@@ -6,7 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `project-design-md` writes a project's `DESIGN.md` through a guided interview, extracts it from an existing interface, or changes it, and checks it with the linter of the format.
+- The catalogue has the design checks (T26), the reference screens and design rules (T27), the design change (G1) and the design catch-up of an existing interface (G2).
+- `design-rules.md`, the "Design" section that T27 writes into the project's instructions for coding agents.
+- `project-decisions` covers the interface stack: framework and component library.
+
 ### Changed
+
+- `project-design` writes `DESIGN.md`, explores three directions with mockups, and gives each new type of screen an approved mockup. An evolution starts from the `DESIGN.md` of the repository.
+- Ticket T23 writes `DESIGN.md` into the repository, with the theme, the base components and a catalogue page.
+- Each feature item has a `Builds on` line with the foundation issues that block it. The issue handoff contract defines that line, and the `Reference images` section of an issue judged against images.
 
 - The plugin README names each skill without a host-specific slash command.
 - The preparation documents live in a document place and each feature is one item on a feature board, both named by the user (a tracker project such as Linear works for both), instead of a directory of files next to the code repository.
