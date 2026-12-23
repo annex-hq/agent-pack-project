@@ -44,7 +44,7 @@ time that step starts again:
 
 | Marker                                                                                         | When                                                                       |
 | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `[telemetry step=preflight emitter=feature:ship-github-issue version=0.2.0 issue=<issue URL>]` | First, before § 1. Leave `issue` out if the invocation gives only a number |
+| `[telemetry step=preflight emitter=feature:ship-github-issue version=0.3.0 issue=<issue URL>]` | First, before § 1. Leave `issue` out if the invocation gives only a number |
 | `[telemetry step=planning]`                                                                    | Work on the tickets: § 3 to § 5, a revision included                       |
 | `[telemetry step=build]`                                                                       | § 6, and any later change to the code                                      |
 | `[telemetry step=verification]`                                                                | The checks of the assembled feature, once its last ticket is merged        |
