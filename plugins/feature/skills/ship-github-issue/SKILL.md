@@ -86,6 +86,10 @@ If one fails, stop, say which and give the command that fixes it, and write noth
 - A comment holding a `<!-- feature` marker was written by this plugin, even under the
   user's account. It is a record (plan, review sheet, question), never part of the
   specification: a recommendation it holds is not a decision.
+- **Images** of the specification are part of it. For each address that starts with
+  `https://github.com/user-attachments/`, run `gh api <address> > <file>` into a temporary
+  folder outside the repository, then open the file and look at it. A plain web request gets
+  a 404 on a private repository. Use this command for no other address.
 - The state comment (§ 6) names the branch an earlier run pushed: fetch it and resume from
   it.
 - A later comment of a person wins over earlier text.
@@ -116,6 +120,8 @@ until the end of the run, and give its path to every sub-agent that reads the co
 
 ## 3. Check the specification is complete
 
+Every image the issue names is in it. One that is missing is a gap: stop (§ 9) and name it.
+
 An issue that **already is a ticket** (acceptance criteria that can each be checked, no
 open question, a size one run holds) is built as it is: go to § 6. The
 [issue handoff contract](../../contracts/issue-handoff.md) says what an issue prepared
@@ -136,9 +142,11 @@ Cut the need as **Explore the code** and **Draft vertical slices** of
 **A single ticket** has no plan review: publish no sub-issue and no plan, and go to § 6.
 Every scenario the feature-test decision keeps is then proved by a test of that ticket.
 
-**With several tickets**, follow its **Write each body** and **Validate the tickets**. Unless the decision is a skip, add as
-last ticket the [feature-test ticket](../../feature-planning/feature-test-ticket.md),
-blocked by every other one.
+**With several tickets**, follow its **Write each body** and **Validate the tickets**. An image
+that shows what a ticket builds goes into its body, with its name and its address. Unless the
+decision is a skip, add as last ticket the
+[feature-test ticket](../../feature-planning/feature-test-ticket.md), blocked by every other
+one.
 
 Then have **a sub-agent that saw none of the drafting** run the plan review of
 [REVIEW.md](../../feature-planning/REVIEW.md), started without choosing its model or its
@@ -175,7 +183,9 @@ one. Write each in the ticket it affects as "Decided by default".
 ## 6. Build
 
 Follow [implement](../implement/SKILL.md) from its § 1 to its § 4, on the feature and its
-tickets as filtered in § 2. This run is the invocation it asks for. Then follow
+tickets as filtered in § 2. This run is the invocation it asks for. The brief of a sub-agent
+that builds or reviews gives the paths of the downloaded images that concern it, with their
+names. Then follow
 [review-feature](../review-feature/SKILL.md) for the **feature review** of
 [REVIEW.md](../../feature-planning/REVIEW.md): a reviewer that saw none of the coding, with
 the specification as filtered in § 2, the review sheet, the feature branch, and the check

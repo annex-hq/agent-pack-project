@@ -77,11 +77,24 @@ Otherwise carry on with § 4.
 1. A blocking item that is neither `In Progress` nor `Done` has no issue to depend on: keep
    this item at `Specified`, say which item to send first, and go to § 5.
 2. Search the repository for an issue that ends with this item's link. If there is one, use
-   it and create none.
+   it, create none, and do what is missing from steps 4 to 6.
 3. Create the issue: title = the item's title without its order prefix; body = the spec
-   exactly as approved, then the item's link as last line. Add a blocked-by link to the open
-   GitHub issue of each blocking item.
-4. Read it back. Link it on the item and set the item to `In Progress`.
+   exactly as approved, then the `## Reference images` section of the contract when the spec
+   names images the result is judged against (mockups, samples), then the item's link as last
+   line.
+4. Add a blocked-by link to each of these issues that is still open, and say which ones:
+   - the GitHub issue of each blocking item;
+   - each number of the item's `Builds on` line;
+   - the issue of any other item of the project whose spec changes the same shared artifact
+     (a reference document, a shared component, the schema), as the contract's Order asks.
+     Leave out one that already waits for this issue.
+5. With a `## Reference images` section, ask the person to attach each image under its line
+   on the web page of the issue. Give its link and the list of names, and say that the issue
+   must not be built before that. When they say it is done, read the body again: each line is
+   followed by an image whose address starts with `https://github.com/user-attachments/`.
+   Name the missing ones and ask again. If the person stops here, leave the item at `Specified`: the next run finds the issue
+   (step 2) and resumes at this step.
+6. Read the issue back. Link it on the item and set the item to `In Progress`.
 
 From then on the GitHub issue is the reference: a later change to the need is made there.
 
