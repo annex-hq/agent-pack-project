@@ -18,6 +18,9 @@ Every plugin ships as a single source shared by both tools — see
 | [readme](plugins/readme)         | Audit, generate and maintain a project README                                                                                                                             |
 | [project](plugins/project)       | Prepare a project before any code: brief, decisions, design and executable issues                                                                                         |
 
+The design of an application, from its first mockups to the review of a pull request, goes
+through `project` and `feature`: see [DESIGN-WORKFLOW.md](DESIGN-WORKFLOW.md).
+
 ## Install
 
 ### Claude Code
