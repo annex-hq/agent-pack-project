@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 
 - `project-design-md` writes a project's `DESIGN.md` through a guided interview, extracts it from an existing interface, or changes it, and checks it with the linter of the format.
