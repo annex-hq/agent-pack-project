@@ -46,8 +46,8 @@ Production: <how to check that a merged change is in production>
 | ------------- | ------------------------------ | --------------- |
 | `Backlog`     | idea recorded                  | Backlog         |
 | `Grilled`     | need analysed                  | Unstarted       |
-| `Specified`   | spec approved, no GitHub issue | Unstarted       |
-| `In Progress` | GitHub issue opened            | Started         |
+| `Specified`   | spec approved, issue not ready | Unstarted       |
+| `In Progress` | GitHub issue ready to build    | Started         |
 | `Done`        | in production                  | Completed       |
 
 Read the statuses of the team before the first write. If one is missing, the connector

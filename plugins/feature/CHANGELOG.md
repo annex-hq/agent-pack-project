@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Added
 
 - `review-ticket` and `review-feature` run those lists of REVIEW.md as a fresh reviewer
@@ -14,6 +16,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `linear-add` records an idea in the backlog of a Linear project.
 - `linear-work` takes a Linear feature from its need analysis to its spec and its GitHub issue,
   saving results and statuses in Linear, and resumes where the item stands.
+- The feature review checks that each project standard the spec names (accessibility, design…) holds on the assembled feature, the way the project's documentation says. A standard not met blocks.
+- `linear-work` blocks the issue it opens on the foundation issues of the item's `Builds on` line and on the open issues that change the same shared artifact. It asks for the reference images the spec names and checks that they are attached.
+- `ship-github-issue` downloads the images attached to the issue, looks at them and passes them on to the tickets and the sub-agents. An image that is named and missing is a gap.
 
 ### Changed
 
@@ -25,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `to-tickets` adds the feature-test ticket.
 - The plan review is run on the drafted tickets, before they are published.
 - The feature reviewer reads the result of the full check run instead of running the suite again. `implement` runs the checks again after a fix, and a ticket's tests at merge only if its code changed since their last run.
-- The issue handoff contract hands a feature over as a board item.
+- The issue handoff contract hands a feature over as a board item, with a `Builds on` line, and defines the `Reference images` section.
 
 ### Removed
 

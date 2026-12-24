@@ -31,8 +31,9 @@ When `ship-github-issue`, `review-ticket` or `review-feature` has an agent run a
 
 - A `fail` is **blocking** when it is a ticket contrary to the need or a part of the need no
   ticket carries, a criterion that only breaking a project rule can meet, a test no correct
-  code can pass, a command that cannot run, or wrong behaviour. Any other `fail` is a
-  **remark**: the reviewer marks it so, and it is reported and left unfixed.
+  code can pass, a command that cannot run, wrong behaviour, or a project standard named by
+  the spec that the result does not meet. Any other `fail` is a **remark**: the reviewer
+  marks it so, and it is reported and left unfixed.
 - A review is run in full once. When that finds blocking fails, fix them and have a new
   reviewer check those corrections and what they changed, nothing else.
 - A blocking fail left after this second review is fixed without another one, covered by a
@@ -135,3 +136,9 @@ Run on the drafted tickets, before they are published and before any is built.
    (met by a different means than written: neither verified nor failed, with a comment
    saying what was done instead) or `unmet`, with its evidence (command, test, file). A
    criterion left out, or a verdict without evidence, is a `fail`; an `unmet` is a `fail`.
+10. **Every cross-cutting standard holds.** Each project standard the spec names as concerned
+    (accessibility, design, a security policy…) is met on the assembled feature, checked the
+    way the project's documentation says. What that documentation gives to look at (a rendered
+    page, a generated document) is opened and looked at. *Evidence*: per standard, the check
+    run and what it shows. *On fail*: fix it on the feature branch. `n/a` when the spec names
+    none.

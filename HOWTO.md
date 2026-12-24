@@ -33,6 +33,7 @@ One repository, one marketplace, several plugins:
 ├── scripts/check.mjs             # repository checks, run by CI
 ├── .github/workflows/check.yml   # CI: the checks, the script tests and strict validation
 ├── LICENSE                       # covers every plugin
+├── DESIGN-WORKFLOW.md            # user guide: design across the project and feature plugins
 └── README.md
 ```
 

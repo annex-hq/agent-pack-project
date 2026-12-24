@@ -46,6 +46,9 @@ repository:
 
 The analysis is saved on the item after each round, so the same command resumes it in a new
 session. Approving the spec also opens the GitHub issue, unless you ask to keep it in Linear.
+The issue is blocked by the foundation issues it builds on. When the spec names reference
+images (mockups, for example), you attach them to the issue on GitHub and the command checks
+that none is missing.
 An item turns `Done` once its change is in production, checked at the next command. The
 first time, give the Linear project's link; the project description then names the
 repository. The team needs the statuses `Backlog`, `Grilled`, `Specified`, `In Progress` and
@@ -130,7 +133,9 @@ flowchart TD
     status -->|Specified| ready
     specified --> ready{"Open the issue now?"}
     ready -->|"kept in Linear, or blocked by another item"| stop([End, stays Specified])
-    ready -->|yes| issue["Create or reuse the GitHub issue: In Progress"]
+    ready -->|yes| issue["Create or reuse the GitHub issue, with its blocking links"]
+    issue --> images["Reference images attached, when the spec names some"]
+    images --> progress["In Progress"]
     status -->|"In Progress or Done"| link([Give the issue link])
 ```
 

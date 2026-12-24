@@ -19,7 +19,7 @@ The agent that builds it sees the repository and the issue body, nothing else. S
   (copied, not linked), and names no path to a document outside the repository;
 - holds these sections, in this order: Context, What to build, Where (optional), Done when,
   Tests, How to check, If unsure, Documentation update (only when it carries one), Out of
-  scope;
+  scope, Reference images (only when it has some);
 - states in **Done when** only criteria the run proves before the change is merged, as
   checkboxes. Anything observable only after the merge (production, staging, a real restore)
   goes in a separate section for the person, as plain lines without checkboxes, because an
@@ -28,6 +28,20 @@ The agent that builds it sees the repository and the issue body, nothing else. S
   repository's own rules require (documentation, generated files);
 - names its test cases and the interface under test in **Tests**, or says
   `Tests: none — <reason>` and names the existing check that guards the change.
+
+## Reference images
+
+Some results are judged against an image: a mockup, a sample of the expected output. The
+builder sees the issue and nothing else, so the image is attached to the issue itself. A link
+to another tool is not enough, because the builder may have no access to it.
+
+- The issue has a `## Reference images` section with one `### <name>` line per image. The
+  name says what the image shows. The text of the issue uses the same names.
+- Whoever writes the issue writes the section. The person attaches each image under its
+  line, when no tool can do it.
+- An issue with a line and no image under it is not ready to build.
+
+This holds for an executable issue and for the issue a specified feature becomes.
 
 ## Order
 
@@ -50,8 +64,10 @@ as one item on the feature board, in its "to analyse" state. The item is self-co
 party that reads it sees the repository's docs and code, not the project's preparation
 documents. Its body holds:
 
-- the project in two lines (what it is, the stack, the layers) and the numbers of the
-  foundation issues the feature builds on;
+- the project in two lines (what it is, the stack, the layers);
+- a line `Builds on: #n, #n` with the numbers of the foundation issues that must be delivered
+  before the feature is built, or `Builds on: none`. The issue the feature becomes is blocked
+  by each of them that is still open;
 - an extract of the brief and of the decision notes: the need, the rules and limits, the
   screens, the success criteria touched, the error cases and the tests the decisions
   require. Values (limits, messages, paths) are copied exactly, never summarised. Open points

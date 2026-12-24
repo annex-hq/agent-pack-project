@@ -1,6 +1,6 @@
 {
   "name": "feature",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Take a feature from options to a pull request: explore, grill, spec, tickets, Linear tracking, ship-github-issue, implement, review-ticket, review-feature, and project setup for unattended runs.",
   "author": {
     "name": "Julien La Vinh"

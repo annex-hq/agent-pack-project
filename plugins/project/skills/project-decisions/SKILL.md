@@ -1,7 +1,7 @@
 ---
 name: project-decisions
 disable-model-invocation: true
-description: Make and record the structuring decisions of a project before code (code organisation, persistence, configuration, tests, hosting and deployment, CI, agent tooling, authentication), with the alternatives that were rejected, and verify the brief's technical hypotheses with throwaway spikes. Use after the brief and before the backlog, when a choice that is costly to undo must be made.
+description: Make and record the structuring decisions of a project before code (code organisation, persistence, configuration, tests, hosting and deployment, CI, interface stack, agent tooling, authentication), with the alternatives that were rejected, and verify the brief's technical hypotheses with throwaway spikes. Use after the brief and before the backlog, when a choice that is costly to undo must be made.
 ---
 
 # Decisions
@@ -24,6 +24,7 @@ Only those the brief's capabilities make necessary:
 - test strategy
 - hosting and deployment
 - continuous integration platform
+- interface stack: framework and component library, "no library" being a possible answer (if interface)
 - agent tooling (harness used)
 - authentication and permissions (if users)
 - any point raised by a technical hypothesis of the brief
